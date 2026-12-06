@@ -1,0 +1,55 @@
+EXNOVA ROBO V18.3.2 — CANDIDATO CONSOLIDADO
+
+Arquivos:
+- server_v18_consolidado.js: backend com login individual, OAuth Deriv e motores isolados por usuário.
+- index_v18_consolidado.html: painel compatível com as rotas de autenticação e OAuth do backend.
+- package_v18_consolidado.json: dependências e script de inicialização.
+
+IMPORTANTE
+- Esta versão é candidata e NÃO foi publicada.
+- Não substitua o servidor ativo antes dos testes integrados.
+- O modo DEMO continua como padrão. O modo REAL está habilitado no código por decisão expressa do proprietário e exige digitar OPERAR REAL no painel.
+- A lógica central de análise de sinais (EMA/RSI e cálculo de qualidade) foi preservada em relação ao server (6).js enviado.
+- A proposta expira localmente após 15 segundos sem resposta; nenhuma compra é enviada depois desse timeout.
+- A compra expira localmente após 20 segundos sem resposta, mas fica marcada como incerta e bloqueia novas entradas. Não repetir compra automaticamente.
+- O WebSocket de negociação ainda pausa o motor quando cai; reconexão automática e recuperação confiável de contrato exigem teste específico e não estão declaradas como concluídas.
+
+CONFIGURAÇÕES DE AMBIENTE NECESSÁRIAS NO SERVIDOR
+- DATABASE_URL
+- DERIV_OAUTH_CLIENT_ID
+- DERIV_OAUTH_REDIRECT_URI
+- DERIV_TOKEN_ENCRYPTION_KEY (chave Base64 de 32 bytes; nunca compartilhar)
+- ADMIN_EMAIL
+- ADMIN_PASSWORD (mínimo 12 caracteres)
+- FRONTEND_URL
+- ALLOWED_ORIGINS
+- DATABASE_SSL (quando aplicável)
+- MAX_CONCURRENT_ENGINES (opcional; padrão 10, máximo 50)
+
+O banco PostgreSQL precisa estar acessível. O cadastro de novos usuários exige código de ativação válido.
+
+TESTES ESTÁTICOS EXECUTADOS
+- node --check no backend: aprovado.
+- Parse do package JSON: aprovado.
+- Parser HTML do painel: aprovado.
+
+NÃO EXECUTADO
+- Login real com banco PostgreSQL.
+- OAuth real com Deriv.
+- Consulta de contas DEMO/REAL.
+- Ordens, contratos ou operação simultânea real na Deriv.
+
+META DIÁRIA — INTEGRAÇÃO NO MOTOR DO SERVIDOR
+- A meta diária agora é enviada pelo painel e validada no backend.
+- O resultado líquido é registrado no PostgreSQL por usuário, modo (DEMO/REAL) e dia de São Paulo (America/Sao_Paulo).
+- Ao atingir ou ultrapassar a meta, o motor encerra novas entradas após o contrato atual fechar; a meta atingida impede reiniciar o motor naquele modo no mesmo dia.
+- A consulta de status mostra resultado diário e meta, inclusive após encerrar o motor.
+- O botão “Zerar resultado/histórico” limpa o acumulado do dia e os contadores locais/remotos apenas após confirmação e somente sem motor, compra ou contrato em andamento.
+- Se o banco falhar ao registrar o resultado de um contrato fechado, o motor pausa por segurança e não abre novas operações.
+- O histórico diário começa a ser acumulado a partir da implantação desta versão; resultados antigos guardados apenas no localStorage do navegador não são importados automaticamente.
+- A meta diária é independente entre DEMO e REAL e persiste entre sessões e reinícios do serviço.
+
+VALIDAÇÃO DESTA REVISÃO
+- node --check server_v18_consolidado.js, parse JSON e parser HTML executados e aprovados; testes unitários de integração com banco ainda pendentes.
+- Não foram realizados testes integrados com PostgreSQL, OAuth Deriv, conta DEMO/REAL ou ordens.
+- Arquivos candidatos não publicados.
