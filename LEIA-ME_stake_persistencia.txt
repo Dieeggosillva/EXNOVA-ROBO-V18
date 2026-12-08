@@ -1,0 +1,60 @@
+EXNOVA ROBO V18.3.2 — PACOTE PREPARADO COM 11 ATIVOS
+
+ARQUIVOS
+- index_v18_3_2_11_ativos_preparado.html: painel com os 11 ativos no seletor e no mapa usado para consultar velas.
+- server_v18_3_2_11_ativos_preparado.js: backend com os mesmos 11 ativos autorizados na lista ALLOWED_SYMBOLS.
+- package.json: dependências originais, sem alterações.
+
+ATIVOS INCLUÍDOS
+Os cinco Volatility 1s existentes foram mantidos, e estes seis foram acrescentados:
+- Step Index 100 — stpRNG
+- Step Index 200 — stpRNG2
+- Jump 10 — JD10
+- Jump 25 — JD25
+- Jump 50 — JD50
+- Jump 75 — JD75
+
+NOTA SOBRE A VERIFICAÇÃO DERIV
+Os códigos acima correspondem aos códigos de símbolo identificados para essas famílias de índices. A documentação oficial da Deriv orienta consultar active_symbols para identificar os mercados ativos e consultar os tipos de contrato disponíveis para cada símbolo. A conexão de rede deste ambiente não permitiu executar a consulta WebSocket ao vivo active_symbols/contracts_for; portanto, a disponibilidade atual e a elegibilidade CALL/PUT dos seis ativos ainda precisam ser confirmadas na conta/ambiente Deriv antes de ativar o scanner em produção. Não tratar esta etapa como teste ao vivo concluído.
+Documentação: https://developers.deriv.com/docs/data/active-symbols/
+
+PRESERVAÇÃO
+- Nenhuma regra de sinal, indicador, pontuação, gale, stake, meta, stop ou gestão de risco foi alterada.
+- A correção anterior do registro da meta diária (ordem [userId, mode, day, profit]) foi preservada no backend.
+- DEMO continua como padrão. REAL continua exigindo a confirmação textual exata OPERAR REAL e validação de conta pelo servidor.
+- O robô não inicia automaticamente.
+
+VALIDAÇÕES LOCAIS CONCLUÍDAS
+- node --check no backend: aprovado.
+- JavaScript embutido no HTML: node --check aprovado.
+- package.json: parse JSON aprovado.
+- Os 11 códigos coincidem entre seletor, mapa do frontend e lista permitida no backend.
+- HTML termina corretamente em </html>.
+
+PENDENTE ANTES DE PUBLICAR
+- Consulta ao vivo active_symbols/contracts_for para confirmar disponibilidade atual e CALL/PUT dos seis símbolos na conta/ambiente Deriv.
+- Teste integrado com PostgreSQL, login e OAuth Deriv.
+- Teste controlado em DEMO após deploy autorizado.
+- Não operar REAL antes da validação DEMO e confirmação explícita do usuário.
+
+PUBLICAÇÃO
+- Estes arquivos foram preparados localmente. Nada foi enviado ao GitHub e nenhum serviço Render foi alterado ou implantado.
+- Não substitua arquivos de produção antes de concluir as validações pendentes.
+
+CORREÇÃO ADICIONAL — PERSISTÊNCIA DA STAKE
+- O painel agora salva e restaura stake inicial e meta diária no localStorage do mesmo perfil do Chrome.
+- A stake e a meta são salvas também durante a digitação, desde que a configuração completa esteja válida.
+- O backend informa initialStake, multiplier e nextStake calculada pelo próprio motor; o painel prioriza esse nextStake quando o motor existe.
+- A função stakeNow() e o cálculo do valor enviado para proposta/ordem não foram alterados.
+- Se o motor já estiver ativo, a configuração daquela sessão continua sendo a do servidor; uma nova stake configurada aplica-se à próxima inicialização segura. Nenhum contrato/ordem em andamento é alterado.
+- O armazenamento local depende do mesmo navegador/perfil e não sobrevive à limpeza dos dados do site.
+
+VALIDAÇÕES DESTA CORREÇÃO
+- JavaScript embutido no HTML: node --check aprovado.
+- Backend: node --check aprovado.
+- JSON do package.json: parse aprovado.
+- Diff funcional limitado à persistência da configuração e campos de status da stake.
+- Não houve teste integrado com Render/PostgreSQL/OAuth/Deriv nesta preparação.
+
+PUBLICAÇÃO
+- Arquivos preparados localmente; nada foi enviado ao GitHub e nenhum serviço Render foi implantado.
