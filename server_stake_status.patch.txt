@@ -1,0 +1,16 @@
+--- server_v18_3_2_11_ativos_preparado(1).js
++++ server_v18_3_2_11_ativos_stake_corrigida.js
+@@ -491,11 +491,11 @@
+   return { openTime:new Date(epoch*1000).toISOString(), open, high, low, close };
+ }
+ function statusSnapshot() {
+-  if (!currentRobot()) return { running:false, starting:isRobotStarting(), busy:isRobotStarting(), mode:'DEMO', symbol:DEFAULT_SYMBOL, symbols:DEFAULT_SYMBOLS, dailyProfit:0, dailyTarget:null, dailyTargetReached:false, message:isRobotStarting()?'Preparando sessão':'Robô desligado' };
++  if (!currentRobot()) return { running:false, starting:isRobotStarting(), busy:isRobotStarting(), mode:'DEMO', symbol:DEFAULT_SYMBOL, symbols:DEFAULT_SYMBOLS, initialStake:null, multiplier:null, nextStake:null, dailyProfit:0, dailyTarget:null, dailyTargetReached:false, message:isRobotStarting()?'Preparando sessão':'Robô desligado' };
+   const starting=!!robot.awaitingInitialBalance && !robot.running && !!(robot.tradeWs||Object.values(robot.markets||{}).some(m=>m.ws));
+   const busy=!!(isRobotStarting()||robot.running||starting||robot.tradeWs||Object.values(robot.markets||{}).some(m=>m.ws)||robot.activeContractId||robot.buyPending||robot.buyUncertain||robot.proposalPending);
+   return { running:robot.running, starting, busy, symbol:robot.symbol, symbols:robot.symbols, activeSymbol:robot.activeSymbol||robot.symbol, mode:robot.mode, message:robot.message, account:robot.account, m1:Object.values(robot.markets||{}).reduce((n,m)=>n+m.m1.length,0), m5:Object.values(robot.markets||{}).reduce((n,m)=>n+m.m5.length,0), markets:Object.fromEntries(Object.entries(robot.markets||{}).map(([k,m])=>[k,{m1:m.m1.length,m5:m.m5.length,lastSignal:m.lastSignal||[]} ])),
+-    operations:robot.operations, gale:robot.gale, maxGales:robot.config.maxGales, profit:robot.profit, balance:robot.balance,
++    operations:robot.operations, gale:robot.gale, maxGales:robot.config.maxGales, initialStake:robot.config.inicial, multiplier:robot.config.multiplicador, nextStake:stakeNow(), profit:robot.profit, balance:robot.balance,
+     dailyProfit:robot.dailyProfit, dailyTarget:robot.config.meta, dailyTargetReached:robot.dailyTargetReached===true, dailyDay:robot.dailyDay,
+     initialBalance:robot.initialBalance, direction:robot.direction, activeContractId:robot.activeContractId, buyPending:robot.buyPending, buyUncertain:!!robot.buyUncertain, proposalPending:robot.proposalPending, history:robot.history.slice(0,20), lastSignal:robot.lastSignal, lastSignalBySymbol:robot.lastSignalBySymbol, updatedAt:robot.updatedAt };
+ }
