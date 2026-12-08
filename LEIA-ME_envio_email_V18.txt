@@ -1,0 +1,54 @@
+EXNOVA ROBO V18 — ENVIO AUTOMATICO DE CODIGOS POR E-MAIL
+
+O QUE FOI PREPARADO
+- Backend V18.3.2 baseado na versão com janela de entrada de 1 segundo.
+- Envio de códigos de ativação por Gmail usando SMTP seguro.
+- Rota administrativa POST /api/admin/codes/send.
+- Painel administrativo no HTML: aparece somente quando a sessão autenticada pertence a um usuário com role=admin.
+- O administrador informa e-mail, plano, validade e quantidade de usos; o servidor gera o código e envia por e-mail.
+- O código não é exibido na tela nem devolvido pela rota. Se o envio falhar, o código criado é desativado.
+
+ARQUIVOS PREPARADOS
+1) server_v18_3_2_11_ativos_email.js.txt — servidor atualizado. Para usar como JavaScript, remova somente o .txt final.
+2) package.json.txt — dependências atualizadas, incluindo nodemailer. Para usar, remova somente o .txt final, mantendo o nome package.json.
+3) index_v18_3_2_11_ativos_email_admin.html.txt — painel com a área administrativa. Para publicar como HTML, remova somente o .txt final, mantendo o nome index.html.
+
+CONFIGURACAO PRIVADA NO RENDER
+No serviço backend NOVO, adicionar estas variáveis:
+SMTP_HOST = smtp.gmail.com
+SMTP_PORT = 465
+SMTP_SECURE = true
+SMTP_USER = zumbizinho.v18@gmail.com
+SMTP_PASS = (Senha de app do Google; colar sem espaços)
+EMAIL_FROM = zumbizinho.v18@gmail.com
+
+Nunca colocar SMTP_PASS no HTML, GitHub, mensagens ou arquivos públicos. Não compartilhar a senha de app no chat ou em capturas de tela.
+
+COMO USAR DEPOIS DA PUBLICACAO
+1) Entrar no painel com a conta Exnova que tenha perfil admin.
+2) A área “ADMINISTRADOR — enviar código de ativação” aparecerá abaixo da conta.
+3) Informar o e-mail do cliente, escolher Gratuito ou Premium, validade e quantidade de cadastros.
+4) Pressionar “GERAR E ENVIAR CÓDIGO POR E-MAIL”.
+5) O cliente recebe o código e o informa ao criar a conta.
+
+LIMITES E PROTECOES
+- A rota exige sessão autenticada e perfil admin no servidor.
+- Planos aceitos: free e premium.
+- Validade: 0 a 3650 dias; 0 significa sem expiração.
+- Usos: 1 a 10000; padrão recomendado é 1.
+- Se SMTP falhar, o código recém-criado é desativado.
+
+TESTES REALIZADOS NESTA PREPARACAO
+- node --check no backend: aprovado.
+- node --check no JavaScript embutido do HTML: aprovado.
+- Leitura/validação do package.json e dependência nodemailer: aprovada.
+- Não foi feito teste real de Gmail/SMTP nem teste integrado com PostgreSQL/Render.
+- Não houve push para GitHub nem alteração ou deploy no Render.
+
+ANTES DE PUBLICAR
+- Fazer backup dos arquivos atuais.
+- Substituir o servidor e o package.json juntos no projeto/backend; instalar dependências e implantar somente após autorização explícita.
+- Substituir o index.html no projeto do frontend.
+- Configurar SMTP_PASS somente como variável privada no Render.
+- Preservar o serviço Render antigo; trabalhar somente no serviço novo.
+- Manter o robô parado e validar primeiro em DEMO.
