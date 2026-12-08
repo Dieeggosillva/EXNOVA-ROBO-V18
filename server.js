@@ -530,7 +530,7 @@ function scheduleEntry(candidate) {
   if (robot.awaitingBalance) { robot.pendingEntry = candidate; return; }
   if (robot.entryTimer) clearTimeout(robot.entryTimer);
   const nextOpen = Date.parse(candidate.candleOpenTime) + 60000;
-  const entryDeadline = nextOpen + 2000;
+  const entryDeadline = nextOpen + 45;
   const wait = Math.max(0, nextOpen - Date.now());
   robot.entryDeadline=entryDeadline;
   robot.direction=candidate.direction; robot.symbol=candidate.symbol; robot.activeSymbol=candidate.symbol;
