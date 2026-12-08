@@ -1,0 +1,49 @@
+--- index_v18_3_2_11_ativos_preparado(1).html
++++ index_v18_3_2_11_ativos_stake_corrigida.html
+@@ -725,13 +725,19 @@
+ }
+ function salvarConfigAuto(){
+     const c=lerConfigAuto();
+-    try{localStorage.setItem(AUTO_CONFIG_STORAGE,JSON.stringify({multiplicador:c.multiplicador,maxGales:c.maxGales,stopWinAtivo:c.stopWinAtivo,stopWin:c.stopWin,stopLossAtivo:c.stopLossAtivo,stopLoss:c.stopLoss}));}catch(e){}
++    // Só substitui a última configuração válida; evita gravar campos vazios
++    // durante a edição de valores numéricos.
++    if(validarConfigAuto(c)){
++      try{localStorage.setItem(AUTO_CONFIG_STORAGE,JSON.stringify({inicial:c.inicial,meta:c.meta,multiplicador:c.multiplicador,maxGales:c.maxGales,stopWinAtivo:c.stopWinAtivo,stopWin:c.stopWin,stopLossAtivo:c.stopLossAtivo,stopLoss:c.stopLoss}));}catch(e){}
++    }
+     atualizarPainelAuto();
+ }
+ function carregarConfigAuto(){
+     try{
+       const c=JSON.parse(localStorage.getItem(AUTO_CONFIG_STORAGE)||"null");
+       if(c){
++        if(Number.isFinite(Number(c.inicial))&&Number(c.inicial)>=STAKE_MIN)document.getElementById("stakeInicial").value=c.inicial;
++        if(Number.isFinite(Number(c.meta))&&Number(c.meta)>0)document.getElementById("metaDiaria").value=c.meta;
+         if(Number.isFinite(Number(c.multiplicador)))document.getElementById("multiplicadorGale").value=c.multiplicador;
+         if(Number.isInteger(Number(c.maxGales)))document.getElementById("maxGales").value=c.maxGales;
+         if(typeof c.stopWinAtivo==="boolean")document.getElementById("stopWinAtivo").checked=c.stopWinAtivo;
+@@ -974,7 +980,7 @@
+ function verificarDiaAuto(){if(estadoAuto.dia!==chaveDiaAuto()){estadoAuto=estadoAutoInicial();salvarEstadoAuto();}}
+ setInterval(()=>{verificarDiaAuto();atualizarPainelAuto();},30000);
+ carregarConfigAuto();
+-["stakeInicial","metaDiaria","multiplicadorGale","maxGales","stopWinAtivo","stopWinValor","stopLossAtivo","stopLossValor"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("change",()=>{if(id==="stopWinAtivo")document.getElementById("stopWinValor").disabled=!el.checked;if(id==="stopLossAtivo")document.getElementById("stopLossValor").disabled=!el.checked;salvarConfigAuto();});});
++["stakeInicial","metaDiaria","multiplicadorGale","maxGales","stopWinAtivo","stopWinValor","stopLossAtivo","stopLossValor"].forEach(id=>{const el=document.getElementById(id);if(el){const salvar=()=>{if(id==="stopWinAtivo")document.getElementById("stopWinValor").disabled=!el.checked;if(id==="stopLossAtivo")document.getElementById("stopLossValor").disabled=!el.checked;salvarConfigAuto();};el.addEventListener("change",salvar);if(id==="stakeInicial"||id==="metaDiaria")el.addEventListener("input",salvar);}});
+ document.getElementById("rememberSession")?.addEventListener("change",()=>guardarChaveServidor(serverKey));
+ setTimeout(()=>restaurarSessaoUsuario(),150);
+ atualizarPainelAuto();
+@@ -1009,12 +1015,14 @@
+     status.className=running?'ok':dailyReached?'erro':'azul';
+   }
+   const gale=Number.isInteger(st.gale)?st.gale:0;
+-  const stake=Number((cfg.inicial*Math.pow(cfg.multiplicador,gale)).toFixed(2));
++  const stakeLocal=Number((cfg.inicial*Math.pow(cfg.multiplicador,gale)).toFixed(2));
++  const stakeServidor=st.nextStake!==null&&st.nextStake!==undefined&&Number.isFinite(Number(st.nextStake))?Number(st.nextStake):null;
++  const stake=stakeServidor===null?stakeLocal:stakeServidor;
+   const fmt=v=>'US$ '+Number(v||0).toFixed(2);
+   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+   const busy=st.busy===true||st.starting===true||active||st.buyPending||st.buyUncertain||st.proposalPending;
+   set('autoSaldo','Saldo inicial da sessão: '+(st.initialBalance==null?'--':fmt(st.initialBalance))+' | Saldo atual: '+(st.balance==null?'--':fmt(st.balance)));
+-  set('autoProxima','Próxima entrada: '+fmt(st.nextStake||stake)+' ('+(gale===0?'inicial':gale+'º Gale')+')');
++  set('autoProxima','Próxima entrada: '+fmt(stake)+' ('+(gale===0?'inicial':gale+'º Gale')+')');
+   set('autoResumo','Operações: '+Number(st.operations||0)+' | Gales: '+gale+'/'+Number(st.maxGales??cfg.maxGales)+' | Resultado líquido: '+fmt(st.profit)+' | Meta diária: '+fmt(dailyProfit)+' / '+fmt(dailyTarget));
+   set('autoDirecao','Última direção: '+(st.lastDirection||st.direction||'--'));
+   const hist=Array.isArray(st.history)?st.history:[];
