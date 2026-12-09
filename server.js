@@ -641,7 +641,7 @@ function onClosedCandle(symbol,candle) {
   const direction=hasCall?'CALL':'PUT';
   if(robot.galeSymbol&&symbol!==robot.galeSymbol)return;
   const score=candidateScore(market,signals,direction);
-  if(score<75){logRobot('Pré-alerta filtrado por qualidade ('+score+'/100) em '+ALLOWED_SYMBOLS[symbol]+'.');return;}
+  if(score<73){logRobot('Pré-alerta filtrado por qualidade ('+score+'/100) em '+ALLOWED_SYMBOLS[symbol]+'.');return;}
   robot.awaitingSignal=false;
   queueCandidate({symbol,direction,signals,score,candleOpenTime:candle.openTime,detectedAt:Date.now()});
 }
