@@ -1,0 +1,33 @@
+EXNOVA ROBO V18 — CORRECAO DA VALIDACAO DOS 50 ATIVOS M1
+
+ARQUIVO
+server_v18_3_2_11_ativos_50_M1_VALIDACAO_LOTES.js.txt
+
+O QUE FOI CORRIGIDO
+1. A consulta contracts_for agora acontece em lotes de 5 ativos, em vez de enviar 50 consultas ao mesmo tempo.
+2. Cada ativo aprovado ou rejeitado recebe uma linha de log com o motivo.
+3. Se a Deriv nao responder dentro de 12 segundos, a validacao e interrompida com uma mensagem clara. O ativo nao e marcado como incompatível apenas por falta de resposta.
+4. Se o WebSocket cair durante a validacao, as consultas pendentes sao encerradas e o motor pausa por seguranca, informando que houve desconexao.
+5. Ao encerrar o motor, os temporizadores e consultas M1 pendentes sao limpos.
+
+O QUE FOI PRESERVADO
+- Lista da versao de 50 ativos M1.
+- Estrategia, indicadores, sinais e pontuacao minima 75.
+- Stake, multiplicador, Gales e limites configurados.
+- Protecoes DEMO/REAL e validacao do tipo de conta.
+- A compra continua bloqueada ate a validacao M1 concluir.
+
+IMPORTANTE
+- Este arquivo foi preparado a partir da versao server_v18_3_2_11_ativos_50_M1.js.txt.
+- O arquivo server (7).js anexado nesta conversa e diferente: ele contem a lista antiga de 27 ativos com Crash/Boom e nao contem a rotina de validacao dos 50 ativos M1. Portanto, NAO substitua o server.js atualmente publicado sem antes confirmar que o codigo publicado corresponde a versao de 50 ativos M1.
+- Nenhuma alteracao foi enviada ao GitHub ou publicada no Render.
+- A verificacao executada foi apenas a sintaxe JavaScript com node --check. Nao houve teste de conexao real com a Deriv nem teste de contratos.
+
+COMO USAR QUANDO CONFIRMARMOS A VERSAO DO SERVIDOR
+1. Faca uma copia de seguranca do server.js atual.
+2. Envie este arquivo ao repositorio como server.js.
+3. Para isso, retire somente o sufixo final .txt do nome, mantendo .js.
+4. Confira se package.json e os demais arquivos do projeto sao os da mesma versao.
+5. Publique somente depois de conferir a versao; primeiro teste em DEMO. O robo nao inicia sozinho.
+
+NAO envie tokens, senhas ou chaves por mensagem.
