@@ -1,0 +1,36 @@
+EXNOVA ROBO V18 — VERSAO COM 28 ATIVOS
+
+ARQUIVOS DESTA VERSAO
+1) index_V18_28_ativos_Boom_Crash.html.txt — tela do robô.
+2) server_V18_28_ativos_Boom_Crash.js.txt — servidor/backend.
+3) package_V18_28_ativos.json.txt — dependências e configuração do projeto.
+4) LEIA-ME_V18_28_ativos.txt — estas instruções.
+
+COMO INSTALAR
+1. Faça uma cópia de segurança dos arquivos atuais antes de substituir qualquer um.
+2. No frontend, use o novo arquivo index. Ao instalar, remova somente o sufixo final .txt e deixe o nome index.html.
+3. No backend, use o novo arquivo server. Ao instalar, remova somente o sufixo final .txt e deixe o nome server.js.
+4. No backend, use também o package. Ao instalar, remova somente o sufixo final .txt e deixe o nome package.json.
+5. Mantenha os três arquivos correspondentes na estrutura correta do projeto: index.html no frontend; server.js e package.json no backend.
+6. Não envie arquivos .txt para substituir os arquivos ativos sem renomeá-los conforme indicado.
+
+ATIVOS
+A lista contém os 21 ativos anteriores mais:
+- Boom 99 Index
+- Boom 100 Index
+- Boom 150 Index
+- Boom 200 Index
+- Crash 100 Index
+- Crash 150 Index
+- Crash 200 Index
+
+VALIDACAO E SEGURANCA
+- O backend passou na verificação de sintaxe JavaScript.
+- O package.json foi validado como JSON.
+- O HTML contém os 28 ativos correspondentes à lista do backend.
+- A presença dos ativos na lista não substitui a validação de disponibilidade pela API Deriv na conta conectada. Antes de liberar operações, confirme pela API os símbolos reais e os contratos CALL e PUT em M1.
+- Faça o primeiro teste somente em DEMO. Mantenha o robô parado até concluir os testes.
+- Não compartilhe token, senha, chave privada ou variáveis secretas.
+
+PUBLICACAO
+Nenhum arquivo foi enviado ao GitHub e nenhum deploy foi realizado no Render nesta preparação. Não substitua nem remova o serviço Render antigo. Faça publicação somente depois de revisar os arquivos e autorizar explicitamente.
