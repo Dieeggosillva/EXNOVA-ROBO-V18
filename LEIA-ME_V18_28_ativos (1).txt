@@ -1,0 +1,34 @@
+EXNOVA ROBO V18 — VERSAO SCANNER MULTIATIVO COM 28 ATIVOS
+
+ARQUIVOS
+1) index_V18_28_ativos_Boom_Crash.html.txt — tela do robô.
+2) server_V18_28_ativos_Boom_Crash.js.txt — servidor/backend.
+3) package_V18_28_ativos.json.txt — dependências e configuração.
+4) LEIA-ME_V18_28_ativos.txt — estas instruções.
+
+SCANNER MULTIATIVO
+- O motor abre os canais de mercado dos ativos selecionados em paralelo.
+- Cada ativo é analisado com os dados M1/M5 e as regras originais de sinais.
+- Pré-alertas com pontuação inferior a 75 são filtrados.
+- Uma janela curta de coleta de 120 ms compara os pré-alertas que chegam juntos; o de maior pontuação é selecionado.
+- O motor bloqueia novas entradas enquanto houver proposta, compra pendente ou contrato ativo.
+- Apenas uma operação pode ficar ativa por vez.
+
+ATIVOS
+A lista contém os 21 ativos anteriores mais: Boom 99, Boom 100, Boom 150, Boom 200, Crash 100, Crash 150 e Crash 200 Index (28 no total).
+
+INSTALACAO
+1. Faça backup dos arquivos atuais.
+2. Renomeie o arquivo da tela removendo apenas o .txt final, para index.html.
+3. Renomeie o backend removendo apenas o .txt final, para server.js.
+4. Renomeie o package removendo apenas o .txt final, para package.json.
+5. Coloque cada arquivo na pasta correta do projeto. Não envie os .txt sem renomear.
+
+VALIDACAO E SEGURANCA
+- O código JavaScript e o JSON devem ser validados antes da publicação.
+- A lista de 28 nomes/códigos ainda precisa ser conferida na API Deriv da conta conectada. A inclusão no código não comprova que CALL e PUT de 1 minuto estejam disponíveis para todos os símbolos.
+- Teste somente em DEMO e mantenha o robô parado até concluir a validação.
+- Não compartilhe token, senha ou variáveis secretas.
+
+PUBLICACAO
+Estes arquivos são uma preparação local. Nenhum push ao GitHub ou deploy no Render foi realizado. Não substitua nem remova o serviço Render antigo.
