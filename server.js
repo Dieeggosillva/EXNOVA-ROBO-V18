@@ -573,7 +573,7 @@ function scheduleEntry(candidate) {
   // A proposta é solicitada imediatamente, respeitando o primeiro segundo da nova M1.
   // O prazo é ancorado na abertura teórica da vela seguinte ao candle que gerou o sinal.
   const nextOpen=Date.parse(candidate.candleOpenTime)+60000;
-  const entryDeadline=nextOpen+600;
+  const entryDeadline=nextOpen+1000;
   robot.entryDeadline=entryDeadline;
   robot.direction=candidate.direction; robot.symbol=candidate.symbol; robot.activeSymbol=candidate.symbol;
   robot.message='Melhor pré-alerta: '+candidate.direction+' em '+ALLOWED_SYMBOLS[candidate.symbol]+' — '+candidate.score+'/100';
