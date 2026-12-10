@@ -574,6 +574,14 @@ function scheduleEntry(candidate) {
   // O prazo é ancorado na abertura teórica da vela seguinte ao candle que gerou o sinal.
   const nextOpen=Date.parse(candidate.candleOpenTime)+60000;
   const entryDeadline=nextOpen+390;
+  const entryDeadline=nextOpen+395;
+  const entryDeadline=nextOpen+400;
+  const entryDeadline=nextOpen+405;
+  const entryDeadline=nextOpen+410;
+  const entryDeadline=nextOpen+415;
+  const entryDeadline=nextOpen+420;
+  const entryDeadline=nextOpen+425;
+  const entryDeadline=nextOpen+435;
   robot.entryDeadline=entryDeadline;
   robot.direction=candidate.direction; robot.symbol=candidate.symbol; robot.activeSymbol=candidate.symbol;
   robot.message='Melhor pré-alerta: '+candidate.direction+' em '+ALLOWED_SYMBOLS[candidate.symbol]+' — '+candidate.score+'/100';
