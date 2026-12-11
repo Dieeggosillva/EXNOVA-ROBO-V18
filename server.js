@@ -573,7 +573,7 @@ function scheduleEntry(candidate) {
   // A proposta é solicitada imediatamente, respeitando o primeiro segundo da nova M1.
   // O prazo é ancorado na abertura teórica da vela seguinte ao candle que gerou o sinal.
   const nextOpen=Date.parse(candidate.candleOpenTime)+60000;
-  const entryDeadline=nextOpen+515;
+  const entryDeadline=nextOpen+520;
   robot.entryDeadline=entryDeadline;
   robot.direction=candidate.direction; robot.symbol=candidate.symbol; robot.activeSymbol=candidate.symbol;
   robot.message='Melhor pré-alerta: '+candidate.direction+' em '+ALLOWED_SYMBOLS[candidate.symbol]+' — '+candidate.score+'/100';
@@ -595,7 +595,7 @@ function requestProposal(direction, symbol, entryDeadline) {
     robot.proposalTimeout=setTimeout(()=>{
       if(currentRobot()!==engineState||!robot.proposalPending||robot.pendingProposalReqId!==reqId)return;
       robot.proposalPending=false; robot.pendingProposalReqId=null; robot.proposalTimeout=null;
-      logRobot('Proposta sem resposta após 15 segundos. Solicitação descartada; nenhuma compra foi enviada.');
+      logRobot('Proposta sem resposta após 20 segundos. Solicitação descartada; nenhuma compra foi enviada.');
     },PROPOSAL_TIMEOUT_MS);
     logRobot('Solicitando proposta '+direction+' em '+ALLOWED_SYMBOLS[symbol]+' — US$ '+amount.toFixed(2)+'.');
   } catch(e) { if(robot.proposalTimeout)clearTimeout(robot.proposalTimeout); robot.proposalTimeout=null; robot.proposalPending=false; robot.pendingProposalReqId=null; robot.message=e.message; logRobot(e.message); }
