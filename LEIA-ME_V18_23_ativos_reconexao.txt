@@ -1,0 +1,50 @@
+EXNOVA ROBO V18 — VOLATILITY, STEP E JUMP | 23 ATIVOS | CICLOS INDEPENDENTES
+
+ARQUIVOS TXT
+1) server_V18_23_ativos_reconexao.txt — backend/servidor.
+2) index_V18_23_ativos_reconexao.txt — painel HTML.
+3) package_V18_23_ativos_reconexao.txt — dependências em JSON.
+4) LEIA-ME_V18_23_ativos_reconexao.txt — este documento.
+
+ATIVOS
+- Mantidos os 23 ativos que já estavam funcionando no painel.
+- Removidos somente os seis códigos que apareceram como Invalid symbol: 1HZ150V, 1HZ200V, 1HZ250V, 1HZ300V, JD200 e JD300.
+- Não foram adicionados ativos novos nesta correção.
+- Boom e Crash não fazem parte da lista.
+
+REGRAS DA ESTRATÉGIA PRESERVADAS
+- Ciclos, stake e progressão de Gale independentes por ativo.
+- WIN encerra somente o ciclo daquele ativo.
+- LOSS avança somente o Gale daquele ativo.
+- Ao atingir o limite de Gales com LOSS, o ciclo daquele ativo é encerrado sem reinício automático.
+- Entrada inicial exige pontuação mínima de 75/100.
+- Nos Gales, a pontuação mínima é 50/100.
+- Proposta preparada aproximadamente 200 ms antes do fechamento M1 e compra somente após confirmação final de direção e pontuação.
+- Se a direção mudar, a pontuação ficar abaixo do limite aplicável, a proposta estiver inválida/antiga ou a janela expirar, nenhuma compra é enviada.
+
+RECONEXÃO DO CANAL PRINCIPAL DEMO/DERIV
+- O backend já possui rotina de reconexão automática do canal principal de negociação, com espera progressiva entre tentativas.
+- Ao perder o canal, o motor bloqueia novas entradas, invalida propostas antigas e tenta reconectar.
+- Após reconectar, confirma o saldo e reassina o acompanhamento de contratos que ainda estejam abertos.
+- Se houver operação pendente ou compra sem confirmação, o motor permanece pausado por segurança; não retoma novas entradas automaticamente até a situação ser conferida.
+- A reconexão automática não garante disponibilidade contínua: quedas do provedor, reinícios do serviço e falhas de rede ainda podem interromper o teste.
+
+VALIDAÇÃO E LIMITES
+- Os 23 ativos foram confirmados pelo usuário como conectados no painel. Isso não equivale a teste de execução de ordens em cada ativo.
+- Não foi feito teste de permanência de uma hora nesta preparação.
+- Testar somente em DEMO.
+- Não habilitar operações reais durante esta validação.
+- Não cole tokens, senhas ou chaves no chat nem em arquivos públicos.
+
+INSTALAÇÃO
+1) Faça backup dos arquivos atuais.
+2) No GitHub, use o conteúdo de index_V18_23_ativos_reconexao.txt no arquivo index.html.
+3) Use o conteúdo de server_V18_23_ativos_reconexao.txt no arquivo server.js.
+4) Use o conteúdo de package_V18_23_ativos_reconexao.txt no arquivo package.json.
+5) Preserve os nomes exatos, inclusive letras minúsculas/maiúsculas: server.js, index.html e package.json.
+6) Aguarde o deploy terminar e confirme LIVE antes de testar.
+
+IMPORTANTE
+- Estes arquivos são preparados a partir dos arquivos TXT enviados nesta conversa.
+- Não foi feito push ao GitHub nem deploy ao Render.
+- Faça o teste em DEMO e pare o robô se aparecer compra sem confirmação, erro de saldo, operação pendente ou desconexão repetida.
