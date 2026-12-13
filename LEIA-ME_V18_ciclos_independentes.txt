@@ -1,0 +1,46 @@
+EXNOVA ROBO V18 — 28 ATIVOS, CICLOS INDEPENDENTES E PROPOSTA ANTECIPADA
+
+ARQUIVOS PREPARADOS
+1) index_V18_28_ativos_ciclos_independentes.html — painel atualizado.
+2) server_V18_28_ativos_ciclos_independentes.js — backend atualizado.
+3) package.json — dependências atuais, sem mudança nesta etapa.
+
+COMPORTAMENTO IMPLEMENTADO NO CÓDIGO
+- O scanner continua monitorando os 28 ativos em paralelo.
+- Cada ativo tem seu próprio ciclo, stake, contador de Gale, proposta, compra e contrato.
+- Sinais válidos de ativos diferentes não são mais disputados por um seletor global de maior pontuação.
+- Quando um ativo vence (WIN), somente o ciclo daquele ativo é encerrado.
+- Quando um ativo perde (LOSS), somente o Gale daquele ativo avança; os outros ativos não têm sua stake ou ciclo alterados.
+- Ao perder o último Gale configurado, somente aquele ativo encerra o ciclo. Ele não reinicia automaticamente.
+- O limite mínimo de pontuação é 75/100 tanto na entrada inicial quanto nos Gales. Não existe mais limiar 62.
+- A proposta é preparada aproximadamente 200 ms antes do fechamento da vela M1.
+- A compra só é enviada após o fechamento e a confirmação de que direção e pontuação continuam válidas.
+- Se a direção mudar, a pontuação ficar abaixo de 75, a proposta estiver inválida/antiga ou a janela expirar, nenhuma compra é enviada.
+- O identificador de cada solicitação e de cada contrato é associado ao ativo correto para acompanhar várias operações no mesmo WebSocket.
+- Ao parar o robô ou atingir a meta diária, novas entradas são bloqueadas; compras/contratos já abertos continuam sendo acompanhados até o resultado.
+
+LIMITES IMPORTANTES
+- O código permite que até os 28 ativos tenham operações abertas ao mesmo tempo, se todos gerarem sinais válidos e a Deriv aceitar as solicitações.
+- Isso não garante 28 compras simultâneas na prática: disponibilidade de contratos, limites/rate limits da Deriv, latência, saldo e stake podem reduzir o número efetivo.
+- A inclusão de um símbolo no painel/backend não prova que CALL e PUT de 1 minuto estejam disponíveis na conta Deriv.
+- Esta etapa não foi testada com ordens reais nem com execução integrada ao WebSocket da Deriv. Validar exclusivamente em DEMO antes de considerar qualquer uso.
+- Não iniciar em REAL durante os testes.
+
+E-MAIL DE ATIVAÇÃO
+- A dependência nodemailer permanece no package.json.
+- SMTP_PASS deve existir somente como variável privada no Render; nunca colocar senha de app em HTML, GitHub ou chat.
+- A configuração/entrega real de e-mail Gmail/SMTP não foi testada nesta etapa.
+
+VALIDAÇÕES ESTÁTICAS DESTA PREPARAÇÃO
+- node --check no backend: aprovado.
+- Sintaxe do JavaScript embutido no HTML: aprovada.
+- Parser HTML: aprovado.
+- package.json: JSON válido.
+- Lista de símbolos do backend e seletor do painel: 28 códigos únicos em cada lado, conjuntos idênticos.
+- Pontuação mínima: 75 para todos os ciclos; busca por limiar 62 não encontrou retorno 62.
+
+PUBLICAÇÃO
+- Nenhum push foi feito ao GitHub.
+- Nenhuma alteração ou implantação foi feita no Render.
+- Faça backup dos arquivos atuais antes de substituir.
+- Preserve o serviço Render antigo e mantenha o robô parado até concluir os testes em DEMO.
