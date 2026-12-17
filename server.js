@@ -660,7 +660,7 @@ function candidateScore(market, signals, direction, m1Override=null) {
   const candleQuality=direction==='CALL'?(Number(candle.close)>=Number(candle.open)?1:0.7):(Number(candle.close)<=Number(candle.open)?1:0.7);
   return Math.max(0,Math.min(100,Math.round(35+(aligned?25:0)+body*20+rsiQuality*15+candleQuality*5)));
 }
-function minimumSignalScore(symbol) { const cycle=cycleFor(symbol); return cycle && Number(cycle.gale)>0 ? 80 : 75; }
+function minimumSignalScore(symbol) { const cycle=cycleFor(symbol); return cycle && Number(cycle.gale)>0 ? 50 : 50; }
 function prepareProposalBeforeClose(symbol, expectedOpenTime) {
   const c=cycleFor(symbol);if(!canEnterSymbol(symbol)||!c||c.closed||c.activeContractId||c.buyPending||c.buyUncertain||c.proposalPending||c.prefetchedCandidate||robot.awaitingInitialBalance)return;
   const market=robot.markets[symbol];if(!market||!market.liveCandle||market.liveCandle.openTime!==expectedOpenTime)return;
