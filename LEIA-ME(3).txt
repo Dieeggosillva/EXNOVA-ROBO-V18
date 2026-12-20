@@ -1,0 +1,30 @@
+EXNOVA ROBO V18 — OPORTUNIDADE 90/100
+
+AJUSTE DESTA VERSAO
+- Pontuacao minima da oportunidade: 90/100.
+- A pontuacao e um filtro de qualidade do sinal, NAO e quantidade de Gales.
+- A verificacao final antes da compra tambem exige pontuacao >= 90/100.
+- Analise baseada em velas de 5 segundos, com contexto M1/M5.
+- O servidor consulta contracts_for e seleciona a menor duracao temporal disponivel por ativo/direcao.
+- Uma unica operacao por clique; depois do resultado, aguarda novo clique.
+- Gales automaticos permanecem desativados nesta versao de entrada unica.
+
+ARQUIVOS
+- server.js
+- index.html
+- package.json
+
+VALIDACAO LOCAL
+- Node.js --check do servidor: aprovado.
+- Node.js --check do JavaScript do painel: aprovado.
+- Confirmar em conta DEMO se a proposta e a compra sao aceitas pela Deriv.
+
+LIMITACOES
+- Nao houve teste integrado nem operacao DEMO/REAL nesta etapa.
+- Nao houve publicacao no GitHub ou Render.
+- Esta base nao contem o modulo de diagnosticos Wavelet, Kalman, PACF, GARCH, CUSUM, MAD, EWMA e MTF; nao afirmar que ele foi preservado.
+- A pontuacao 90/100 e um limiar de filtro, nao garantia de WIN ou rentabilidade.
+
+INSTALACAO
+Extraia os tres arquivos na raiz do projeto. O pacote.json e mantido como recebido.
+Teste primeiro somente em DEMO. Nunca compartilhe tokens, senhas ou chaves.
