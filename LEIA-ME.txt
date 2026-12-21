@@ -1,46 +1,33 @@
-EXNOVA ROBÔ V18 — CENTRAL DE SINAIS CORRIGIDA
-Versão de trabalho: 18.5.1
+EXNOVA ROBO V18 — CENTRAL DE SINAIS 18.5.0 (PROTOTIPO LOCAL)
 
 OBJETIVO
-Corrigir a recepção do histórico de ticks e a formação dos candles de 5 segundos,
-mantendo a Central de Sinais com execução manual.
+- Painel separado para análise e emissão de sinais CALL/PUT.
+- Conexão somente ao feed público de mercado da Deriv.
+- Um ativo por vez.
+- Duração configurável de 5 a 60 segundos, em passos de 5 segundos.
+- Pontuação mínima inicial: 50/100.
+- Um sinal por busca; após emitir, pausa e espera o usuário informar WIN/LOSS manualmente.
+- Nenhuma proposta, compra ou ordem é enviada.
+- Não usa token OAuth, senha ou saldo da conta.
 
-O QUE FOI ALTERADO
-- Solicita 300 velas M1 e mantém atualização OHLC.
-- Solicita histórico de até 1000 ticks para montar candles de 5 segundos sem esperar vários minutos.
-- Continua recebendo ticks ao vivo.
-- Mostra contadores de ticks, velas M1, velas M5 e candles 5s.
-- Mostra indicadores assim que cada indicador tem dados suficientes.
-- Corrige a agregação M5 para respeitar os limites reais de 5 minutos.
-- Mostra erros de resposta da Deriv na tela.
-- Mantém uma única emissão de sinal por busca.
-- Mantém execução manual, sem compra automática e sem Gale.
-- Não usa token nem consulta saldo/contratos da conta.
+INDICADORES DO PROTOTIPO
+- EMA 9 e EMA 21 em candles de 5 segundos.
+- RSI 14.
+- MACD (12,26,9).
+- Tendência de contexto M1 e M5.
+- Pontuação técnica ponderada de 0 a 100.
 
-IMPORTANTE
-O endpoint público da Deriv não exige token para dados de mercado.
-O histórico de ticks é agregado localmente em candles de 5 segundos.
-O score é um filtro técnico, não é probabilidade nem garantia de ganho.
-A duração escolhida é referência visual; o programa não valida nem executa contrato.
+INSTALACAO LOCAL
+1. Instale Node.js 18 ou superior.
+2. Abra um terminal nesta pasta.
+3. Execute: npm start
+4. Abra: http://localhost:3000
+5. Clique em CONECTAR À DERIV; depois escolha ativo/duração e inicie a busca.
 
-COMO INSTALAR
-1. Faça uma cópia de segurança dos arquivos atuais.
-2. Substitua o conteúdo do index.html pelo conteúdo de index.txt.
-3. O server.js e package.json podem permanecer iguais; os arquivos TXT incluídos
-   são cópias para manter o pacote completo.
-4. Ao salvar, use exatamente os nomes:
-   index.html
-   server.js
-   package.json
-
-TESTE
-1. Abra o painel e conecte à Deriv.
-2. Observe a linha de diagnóstico:
-   Ticks ao vivo / Velas M1 / Velas M5 / Candles 5s.
-3. Confirme que os números aumentam e que os indicadores deixam de mostrar '--'.
-4. Faça primeiro o teste em observação/demo. Não use dinheiro real para validar código.
-
-LIMITAÇÃO CONHECIDA
-Este pacote foi preparado e revisado localmente, mas não foi conectado a uma sessão
-ao vivo da Deriv nesta execução. A confirmação final depende do teste no navegador.
-Nenhuma alteração foi enviada ao GitHub ou publicada no Render.
+LIMITES IMPORTANTES
+- Esta é uma primeira versão de protótipo, ainda não validada com teste integrado ao vivo nesta sessão.
+- A pontuação não é probabilidade de ganho nem garantia de resultado.
+- A duração escolhida é uma referência do sinal; o painel não valida disponibilidade de contrato e não executa operação.
+- Os botões WIN/LOSS registram somente o resultado informado pelo usuário; não leem automaticamente a operação manual na conta Deriv.
+- Os indicadores e pesos precisam ser avaliados em DEMO e com histórico suficiente antes de qualquer uso real.
+- Não substitui nem altera o site, backend, banco, autenticação ou serviço Render existentes.
