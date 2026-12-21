@@ -1,0 +1,9 @@
+{
+  "name": "exnova-robo-v18-central-sinais",
+  "version": "18.5.2",
+  "private": true,
+  "description": "Central de sinais Deriv com execução manual",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
