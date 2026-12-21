@@ -1,0 +1,9 @@
+{
+  "name": "exnova-v18-central-de-sinais",
+  "version": "18.5.0",
+  "private": true,
+  "description": "Central de sinais manual para Deriv — sem compra automática e sem Gale",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

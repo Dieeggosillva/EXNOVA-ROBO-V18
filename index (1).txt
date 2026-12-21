@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exnova Robô V18 — Central de Sinais</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;padding:16px;background:#0e1522;color:#edf3fb;font:15px Arial,sans-serif;max-width:900px;margin:auto}header{text-align:center;padding:12px 0 18px}h1{color:#43d9a3;margin:8px 0}p,small{line-height:1.5}.card{background:#192638;border:1px solid #30445e;border-radius:14px;padding:16px;margin:14px 0}label{display:block;margin:10px 0 6px;color:#c7d4e5}select,input{width:100%;padding:12px;border:1px solid #536780;border-radius:8px;background:#0d1726;color:white;font-size:16px}button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:9px;background:#15885f;color:white;font-weight:bold;font-size:15px}button.secondary{background:#34465f}button.danger{background:#963c49}button:disabled{opacity:.45}.muted{color:#aab9cb}.ok{color:#4be0a5}.warn{color:#ffd166}.bad{color:#ff7d87}.signal{font-size:28px;font-weight:bold;text-align:center;padding:18px;border-radius:10px;background:#0e1928}.score{font-size:34px;font-weight:bold;text-align:center;color:#4be0a5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0e1928;border-radius:8px;padding:10px}.metric b{display:block;font-size:12px;color:#9fb1c7;margin-bottom:5px}.metric span{font-size:17px}.history{max-height:180px;overflow:auto}.history div{padding:8px;border-bottom:1px solid #30445e;font-size:13px}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header><h1>EXNOVA ROBÔ V18</h1><p>Central de sinais Deriv · análise técnica ao vivo · execução manual</p><p class="ok">Sem compra automática · Sem Gale · Sem uso de token</p></header>
+<section class="card"><h2>Configuração da busca</h2>
+<label for="asset">Ativo (um por vez)</label><select id="asset">
+<option value="1HZ100V">Volatility 100 (1s)</option><option value="1HZ75V">Volatility 75 (1s)</option><option value="1HZ50V">Volatility 50 (1s)</option><option value="1HZ25V">Volatility 25 (1s)</option><option value="1HZ10V">Volatility 10 (1s)</option><option value="1HZ15V">Volatility 15 (1s)</option><option value="1HZ30V">Volatility 30 (1s)</option><option value="1HZ90V">Volatility 90 (1s)</option><option value="stpRNG">Step Index 100</option><option value="stpRNG2">Step Index 200</option><option value="stpRNG3">Step Index 300</option><option value="stpRNG4">Step Index 400</option><option value="stpRNG5">Step Index 500</option><option value="JD10">Jump 10</option><option value="JD25">Jump 25</option><option value="JD50">Jump 50</option><option value="JD75">Jump 75</option><option value="JD100">Jump 100</option><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select>
+<label for="duration">Duração desejada do sinal</label><select id="duration"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option></select>
+<div class="grid"><div class="metric"><b>PONTUAÇÃO MÍNIMA</b><span>50/100</span></div><div class="metric"><b>ESTRATÉGIA</b><span>EMA · RSI · MACD · M1/M5</span></div></div>
+<button id="connect">CONECTAR À DERIV</button><button id="scan" disabled>INICIAR BUSCA DE SINAL</button><button id="stop" class="danger" disabled>PARAR BUSCA</button>
+<p id="connection" class="warn">Desconectado</p><p id="state" class="muted">Conecte a Deriv para carregar o histórico e iniciar.</p><p id="feedInfo" class="muted">Ticks: 0 · Velas M1: 0 · Velas M5: 0 · Candles 5s: 0</p>
+</section>
+<section class="card"><h2>Central de sinais</h2><div id="signal" class="signal">AGUARDANDO DADOS</div><div id="score" class="score">--/100</div><p id="reason" class="muted">O sinal só será mostrado quando a pontuação atingir 50/100.</p><div class="grid"><div class="metric"><b>ATIVO</b><span id="shownAsset">--</span></div><div class="metric"><b>DURAÇÃO ESCOLHIDA</b><span id="shownDuration">5 segundos</span></div><div class="metric"><b>EMA 9 / EMA 21</b><span id="ema">--</span></div><div class="metric"><b>RSI 14</b><span id="rsi">--</span></div><div class="metric"><b>MACD</b><span id="macd">--</span></div><div class="metric"><b>CONTEXTO M1/M5</b><span id="context">--</span></div></div>
+<p class="muted">A pontuação é um filtro técnico do algoritmo; não representa probabilidade de ganho nem garantia de resultado.</p></section>
+<section class="card"><h2>Depois de executar manualmente</h2><p id="resultState" class="muted">A busca fica pausada após um sinal. Execute manualmente na Deriv e informe o resultado para liberar outra busca.</p><div class="grid"><button id="win" disabled>REGISTRAR WIN</button><button id="loss" class="danger" disabled>REGISTRAR LOSS</button></div><button id="reset" class="secondary" disabled>NOVA BUSCA (SEM REGISTRAR RESULTADO)</button></section>
+<section class="card"><h2>Histórico desta sessão</h2><div id="history" class="history">Nenhum sinal ainda.</div></section>
+<script>
+
+'use strict';
+
+// Endpoint público oficial da Deriv: dados de mercado sem token.
+const WS_URL='wss://api.derivws.com/trading/v1/options/ws/public';
+const $=id=>document.getElementById(id);
+
+let ws=null, req=1, connected=false, armed=false, waitingResult=false;
+let historyM1=[], bars5=[], live5=null, liveM1=null;
+let lastTickAt=0, pingTimer=null, reconnectTimer=null, reconnectDelay=1500;
+let tickCount=0, historyM1Loaded=false, tickHistoryLoaded=false;
+let activeSocket=null;
+
+const assetName=()=> $('asset').selectedOptions[0]?.textContent||$('asset').value;
+function setState(t,cls='muted'){ $('state').textContent=t; $('state').className=cls; }
+function send(o){
+  if(ws&&ws.readyState===WebSocket.OPEN) ws.send(JSON.stringify({...o,req_id:req++}));
+}
+function updateFeedInfo(){
+  const m5=buildM5().length;
+  $('feedInfo').textContent=`Ticks ao vivo: ${tickCount} · Velas M1: ${historyM1.length}${historyM1Loaded?' ✓':' …'} · Velas M5: ${m5} · Candles 5s: ${bars5.length+(live5?1:0)}${tickHistoryLoaded?' ✓':' …'}`;
+}
+function ema(a,p){
+  if(!a.length)return[];
+  const k=2/(p+1),out=[a[0]];
+  for(let i=1;i<a.length;i++)out.push(a[i]*k+out[i-1]*(1-k));
+  return out;
+}
+function rsi(a,p=14){
+  if(a.length<=p)return null;
+  let gains=0,loss=0;
+  for(let i=a.length-p;i<a.length;i++){
+    const d=a[i]-a[i-1];
+    if(d>0)gains+=d; else loss-=d;
+  }
+  if(loss===0)return 100;
+  const rs=(gains/p)/(loss/p);
+  return 100-100/(1+rs);
+}
+function macd(a){
+  if(a.length<26)return null;
+  const fast=ema(a,12),slow=ema(a,26);
+  const line=a.map((_,i)=>fast[i]-slow[i]);
+  const sig=ema(line.slice(-9),9);
+  return {line:line.at(-1),signal:sig.at(-1)};
+}
+function buildM5(){
+  // Agrupa velas M1 por limites reais de 5 minutos (00,05,10...).
+  const groups=new Map();
+  for(const c of historyM1){
+    const t=Date.parse(c.openTime);
+    if(!Number.isFinite(t))continue;
+    const bucket=Math.floor(t/300000)*300000;
+    if(!groups.has(bucket))groups.set(bucket,[]);
+    groups.get(bucket).push(c);
+  }
+  const out=[];
+  for(const [bucket,g] of [...groups.entries()].sort((a,b)=>a[0]-b[0])){
+    g.sort((a,b)=>Date.parse(a.openTime)-Date.parse(b.openTime));
+    if(g.length!==5)continue;
+    const expected=Array.from({length:5},(_,i)=>bucket+i*60000);
+    if(!expected.every((t,i)=>Date.parse(g[i].openTime)===t))continue;
+    out.push({open:g[0].open,high:Math.max(...g.map(x=>x.high)),low:Math.min(...g.map(x=>x.low)),close:g[4].close,openTime:new Date(bucket).toISOString()});
+  }
+  return out;
+}
+function scoreSignal(){
+  const prices=bars5.map(x=>x.close);
+  const m1=historyM1.map(x=>x.close),m5=buildM5().map(x=>x.close);
+  const result={};
+  if(prices.length>=21){
+    const e9=ema(prices,9),e21=ema(prices,21);
+    result.ema=`${e9.at(-1).toFixed(4)} / ${e21.at(-1).toFixed(4)}`;
+    result.e9=e9.at(-1); result.e21=e21.at(-1);
+  }
+  if(prices.length>=15){
+    const rv=rsi(prices);
+    if(rv!==null){result.rsi=rv;result.rsiText=rv.toFixed(1);}
+  }
+  if(prices.length>=26){
+    const m=macd(prices);
+    if(m){result.macd=m.line-m.signal;result.macdText=result.macd.toFixed(5);}
+  }
+  if(m1.length>=22){
+    const e1=ema(m1,9),e2=ema(m1,21);
+    result.m1Up=e1.at(-1)>e2.at(-1);
+  }
+  if(m5.length>=22){
+    const f5=ema(m5,9),s5=ema(m5,21);
+    result.m5Up=f5.at(-1)>s5.at(-1);
+  }
+  result.ready=prices.length>=30&&m1.length>=25&&m5.length>=22&&result.rsi!==undefined&&result.macd!==undefined;
+  if(!result.ready)return result;
+
+  let call=0,put=0;
+  const e9=ema(prices,9),e21=ema(prices,21),rv=result.rsi,m=macd(prices);
+  if(e9.at(-1)>e21.at(-1))call+=18;else if(e9.at(-1)<e21.at(-1))put+=18;
+  if(prices.at(-1)>e9.at(-1))call+=10;else if(prices.at(-1)<e9.at(-1))put+=10;
+  if(rv>=52&&rv<=72)call+=18;else if(rv<=48&&rv>=28)put+=18;else if(rv>50)call+=7;else put+=7;
+  if(m.line>m.signal)call+=16;else put+=16;
+  if(result.m1Up)call+=12;else put+=12;
+  if(result.m5Up)call+=16;else put+=16;
+  const last=bars5.at(-1);
+  if(last.close>last.open)call+=10;else if(last.close<last.open)put+=10;
+  result.call=call;result.put=put;
+  result.dir=call===put?null:(call>put?'CALL':'PUT');
+  result.score=Math.max(call,put);
+  result.context=(result.m1Up?'M1 alta':'M1 baixa')+' / '+(result.m5Up?'M5 alta':'M5 baixa');
+  return result;
+}
+function addHistory(text){
+  const el=$('history');
+  if(el.textContent==='Nenhum sinal ainda.')el.textContent='';
+  const row=document.createElement('div');
+  row.textContent=new Date().toLocaleTimeString('pt-BR')+' — '+text;
+  el.prepend(row);
+}
+function renderIndicators(v){
+  $('ema').textContent=v.ema||`Aguardando 21 candles (atual: ${bars5.length})`;
+  $('rsi').textContent=v.rsiText||`Aguardando 15 candles (atual: ${bars5.length})`;
+  $('macd').textContent=v.macdText||`Aguardando 26 candles (atual: ${bars5.length})`;
+  $('context').textContent=(v.m1Up===undefined?'M1 carregando':(v.m1Up?'M1 alta':'M1 baixa'))+' / '+(v.m5Up===undefined?'M5 carregando':(v.m5Up?'M5 alta':'M5 baixa'));
+}
+function analyzeNow(){
+  updateFeedInfo();
+  if(!armed||waitingResult)return;
+  const current=scoreSignal();
+  renderIndicators(current);
+  if(!current.ready){
+    $('signal').textContent='ANALISANDO MERCADO';
+    $('score').textContent='--/100';
+    $('reason').textContent=`Dados recebidos. Preparando análise: candles 5s ${bars5.length}/30 · M1 ${historyM1.length}/25 · M5 ${buildM5().length}/22.`;
+    return;
+  }
+  $('score').textContent=current.score+'/100';
+  if(current.score<50||!current.dir){
+    $('signal').textContent='ANALISANDO — SEM SINAL';
+    $('reason').textContent='CALL '+current.call+'/100 · PUT '+current.put+'/100. Aguardando alinhamento mínimo de 50 pontos.';
+    return;
+  }
+  armed=false;waitingResult=true;
+  $('signal').textContent=current.dir;
+  $('signal').className='signal '+(current.dir==='CALL'?'ok':'bad');
+  $('reason').textContent='Sinal detectado. Pontuação técnica '+current.score+'/100. Execute manualmente na Deriv; nenhuma ordem foi enviada.';
+  $('win').disabled=false;$('loss').disabled=false;$('reset').disabled=false;
+  $('scan').disabled=true;$('stop').disabled=true;$('asset').disabled=true;$('duration').disabled=true;
+  $('resultState').textContent='Busca pausada após um único sinal. Informe WIN ou LOSS após sua operação manual.';
+  addHistory(assetName()+' · '+current.dir+' · '+current.score+'/100 · '+$('duration').value+'s');
+  setState('Sinal emitido; aguardando resultado informado manualmente.','warn');
+}
+function addFiveSecondBar(epoch,quote){
+  const bucket=Math.floor(epoch/5)*5;
+  if(!live5){
+    live5={bucket,open:quote,high:quote,low:quote,close:quote};
+    return;
+  }
+  if(bucket<live5.bucket)return;
+  if(bucket>live5.bucket){
+    bars5.push(live5);bars5=bars5.slice(-600);
+    live5={bucket,open:quote,high:quote,low:quote,close:quote};
+    analyzeNow();
+    return;
+  }
+  live5.high=Math.max(live5.high,quote);
+  live5.low=Math.min(live5.low,quote);
+  live5.close=quote;
+}
+function seedFiveSecondBars(times,prices){
+  const rows=[];
+  for(let i=0;i<Math.min(times.length,prices.length);i++){
+    const t=Number(times[i]),p=Number(prices[i]);
+    if(Number.isFinite(t)&&Number.isFinite(p))rows.push({t,p});
+  }
+  rows.sort((a,b)=>a.t-b.t);
+  const grouped=new Map();
+  for(const x of rows){
+    const b=Math.floor(x.t/5)*5;
+    if(!grouped.has(b))grouped.set(b,{bucket:b,open:x.p,high:x.p,low:x.p,close:x.p});
+    else{
+      const c=grouped.get(b);c.high=Math.max(c.high,x.p);c.low=Math.min(c.low,x.p);c.close=x.p;
+    }
+  }
+  const all=[...grouped.values()].sort((a,b)=>a.bucket-b.bucket);
+  if(!all.length)return;
+  // A última faixa pode estar em formação: mantém como candle vivo.
+  bars5=all.slice(0,-1).slice(-600);
+  live5=all.at(-1);
+  tickHistoryLoaded=true;
+  updateFeedInfo();
+  if(armed)analyzeNow();
+}
+function updateCandle(tick){
+  const epoch=Number(tick.epoch),quote=Number(tick.quote);
+  if(!Number.isFinite(epoch)||!Number.isFinite(quote))return;
+  lastTickAt=Date.now();tickCount++;
+  addFiveSecondBar(epoch,quote);
+  if(tickCount===1||tickCount%10===0)updateFeedInfo();
+}
+function normalizeM1(c){
+  const t=Number(c.open_time);
+  const vals=[Number(c.open),Number(c.high),Number(c.low),Number(c.close)];
+  if(!Number.isFinite(t)||vals.some(v=>!Number.isFinite(v)))return null;
+  return {openTime:new Date(t*1000).toISOString(),open:vals[0],high:vals[1],low:vals[2],close:vals[3]};
+}
+function onMessage(event,socketAtivo){
+  if(socketAtivo!==ws)return;
+  let d;try{d=JSON.parse(event.data)}catch{return}
+  if(d.error){
+    const msg=d.error.message||'Erro desconhecido da Deriv';
+    setState('Erro Deriv: '+msg,'bad');
+    $('connection').textContent='Conexão aberta, mas houve erro nos dados';
+    $('connection').className='bad';
+    return;
+  }
+  const candles=Array.isArray(d.candles)?d.candles:(d.history&&Array.isArray(d.history.candles)?d.history.candles:null);
+  if(candles){
+    historyM1=candles.map(normalizeM1).filter(Boolean).slice(-300);
+    historyM1Loaded=historyM1.length>0;
+    liveM1=null;
+    updateFeedInfo();
+    $('connection').textContent='Conectado — histórico M1 recebido';
+    $('connection').className='ok';
+    setState('Histórico M1 recebido ('+historyM1.length+' velas). Recebendo ticks para formar candles de 5 segundos.','ok');
+    if(armed)analyzeNow();
+  }
+  if(d.history&&Array.isArray(d.history.times)&&Array.isArray(d.history.prices)){
+    seedFiveSecondBars(d.history.times,d.history.prices);
+    $('connection').textContent='Conectado — histórico de ticks recebido';
+    $('connection').className='ok';
+    setState('Histórico de ticks recebido. Formando candles de 5 segundos e aguardando atualização ao vivo.','ok');
+  }
+  if(d.msg_type==='ohlc'&&d.ohlc){
+    const c=normalizeM1(d.ohlc);
+    if(c){
+      const idx=historyM1.findIndex(x=>x.openTime===c.openTime);
+      if(idx>=0)historyM1[idx]=c;
+      else historyM1.push(c);
+      historyM1=historyM1.slice(-300);
+      liveM1=c;
+      updateFeedInfo();
+    }
+  }
+  if(d.msg_type==='tick'&&d.tick)updateCandle(d.tick);
+}
+function scheduleReconnect(){
+  if(reconnectTimer||!navigator.onLine)return;
+  reconnectTimer=setTimeout(()=>{
+    reconnectTimer=null;
+    reconnectDelay=Math.min(reconnectDelay*2,30000);
+    connect(true);
+  },reconnectDelay);
+}
+function connect(automatic=false){
+  if(ws&&(ws.readyState===WebSocket.OPEN||ws.readyState===WebSocket.CONNECTING))return;
+  if(!automatic){
+    reconnectDelay=1500;
+    setState('Conectando ao feed público da Deriv...','warn');
+  }
+  if(reconnectTimer){clearTimeout(reconnectTimer);reconnectTimer=null;}
+  const socket=new WebSocket(WS_URL);
+  ws=socket;activeSocket=socket;
+  socket.onopen=()=>{
+    if(socket!==ws)return;
+    connected=true;
+    $('connection').textContent='WebSocket aberto — solicitando histórico e ticks';
+    $('connection').className='warn';
+    $('connect').disabled=true;$('scan').disabled=false;
+    tickCount=0;historyM1=[];bars5=[];live5=null;liveM1=null;
+    historyM1Loaded=false;tickHistoryLoaded=false;
+    updateFeedInfo();
+    // 300 velas M1, mantendo a atualização OHLC ao vivo.
+    send({ticks_history:$('asset').value,count:300,end:'latest',style:'candles',granularity:60,subscribe:1});
+    // Histórico de ticks para montar candles 5s imediatamente, sem esperar 2,5 minutos.
+    send({ticks_history:$('asset').value,count:1000,end:'latest',style:'ticks'});
+    // Stream de ticks ao vivo usado para atualizar candles sintéticos de 5 segundos.
+    send({ticks:$('asset').value,subscribe:1});
+    pingTimer=setInterval(()=>send({ping:1}),25000);
+    setState('Conexão aberta. Solicitando 300 velas M1, histórico de ticks e stream ao vivo.','ok');
+  };
+  socket.onmessage=e=>onMessage(e,socket);
+  socket.onerror=()=>{
+    if(socket!==ws)return;
+    $('connection').textContent='Falha na conexão WebSocket';
+    $('connection').className='bad';
+    setState('Erro no WebSocket. Tentando reconectar automaticamente.','bad');
+  };
+  socket.onclose=()=>{
+    if(socket!==ws)return;
+    ws=null;connected=false;armed=false;clearInterval(pingTimer);
+    $('connection').textContent='Desconectado';
+    $('connection').className='bad';
+    $('connect').disabled=false;$('scan').disabled=true;$('stop').disabled=true;
+    setState('Conexão encerrada. Tentando reconectar...','warn');
+    scheduleReconnect();
+  };
+}
+function resetForNewScan(){
+  waitingResult=false;armed=false;
+  $('signal').textContent='AGUARDANDO NOVA BUSCA';$('signal').className='signal';
+  $('score').textContent='--/100';$('reason').textContent='A busca será iniciada quando você apertar o botão.';
+  $('win').disabled=true;$('loss').disabled=true;$('reset').disabled=true;
+  $('scan').disabled=!connected;$('stop').disabled=true;
+  $('asset').disabled=false;$('duration').disabled=false;
+  $('resultState').textContent='Pronto para uma nova busca.';
+  setState('Pronto para iniciar outra busca.','ok');
+}
+$('connect').onclick=()=>connect(false);
+$('scan').onclick=()=>{
+  if(!connected){setState('Conecte primeiro à Deriv.','bad');return;}
+  if(waitingResult)return;
+  armed=true;
+  $('signal').textContent='ANALISANDO MERCADO';$('signal').className='signal';
+  $('score').textContent='--/100';
+  $('reason').textContent='Usando histórico de ticks e velas M1/M5 para análise.';
+  $('scan').disabled=true;$('stop').disabled=false;
+  $('asset').disabled=true;$('duration').disabled=true;
+  $('resultState').textContent='Busca ativa: será emitido no máximo um sinal.';
+  setState('Busca ativa — aguardando pontuação mínima 50/100.','ok');
+  analyzeNow();
+};
+$('stop').onclick=()=>{
+  armed=false;$('scan').disabled=!connected;$('stop').disabled=true;
+  $('asset').disabled=false;$('duration').disabled=false;
+  setState('Busca interrompida pelo usuário.','warn');$('signal').textContent='BUSCA PARADA';
+};
+$('win').onclick=()=>{addHistory('Resultado manual informado: WIN');resetForNewScan();};
+$('loss').onclick=()=>{addHistory('Resultado manual informado: LOSS');resetForNewScan();};
+$('reset').onclick=()=>{addHistory('Busca reiniciada sem resultado registrado');resetForNewScan();};
+$('asset').onchange=()=>{
+  if(ws){const old=ws;ws=null;old.close();}
+  connected=false;historyM1=[];bars5=[];live5=null;liveM1=null;tickCount=0;
+  historyM1Loaded=false;tickHistoryLoaded=false;
+  $('connect').disabled=false;$('scan').disabled=true;
+  $('connection').textContent='Ativo alterado — conecte novamente';
+  $('connection').className='warn';$('shownAsset').textContent=assetName();updateFeedInfo();
+};
+$('duration').onchange=()=>$('shownDuration').textContent=$('duration').value+' segundos';
+window.addEventListener('online',()=>{if(!connected)connect(true);});
+window.addEventListener('offline',()=>setState('Sem internet. Aguardando rede para reconectar.','bad'));
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden&&!connected)connect(true);
+});
+$('shownAsset').textContent=assetName();
+$('shownDuration').textContent=$('duration').value+' segundos';
+updateFeedInfo();
+
+</script></body></html>

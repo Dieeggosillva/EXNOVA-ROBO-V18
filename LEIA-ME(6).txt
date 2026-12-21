@@ -1,0 +1,46 @@
+EXNOVA ROBÔ V18 — CENTRAL DE SINAIS CORRIGIDA
+Versão de trabalho: 18.5.1
+
+OBJETIVO
+Corrigir a recepção do histórico de ticks e a formação dos candles de 5 segundos,
+mantendo a Central de Sinais com execução manual.
+
+O QUE FOI ALTERADO
+- Solicita 300 velas M1 e mantém atualização OHLC.
+- Solicita histórico de até 1000 ticks para montar candles de 5 segundos sem esperar vários minutos.
+- Continua recebendo ticks ao vivo.
+- Mostra contadores de ticks, velas M1, velas M5 e candles 5s.
+- Mostra indicadores assim que cada indicador tem dados suficientes.
+- Corrige a agregação M5 para respeitar os limites reais de 5 minutos.
+- Mostra erros de resposta da Deriv na tela.
+- Mantém uma única emissão de sinal por busca.
+- Mantém execução manual, sem compra automática e sem Gale.
+- Não usa token nem consulta saldo/contratos da conta.
+
+IMPORTANTE
+O endpoint público da Deriv não exige token para dados de mercado.
+O histórico de ticks é agregado localmente em candles de 5 segundos.
+O score é um filtro técnico, não é probabilidade nem garantia de ganho.
+A duração escolhida é referência visual; o programa não valida nem executa contrato.
+
+COMO INSTALAR
+1. Faça uma cópia de segurança dos arquivos atuais.
+2. Substitua o conteúdo do index.html pelo conteúdo de index.txt.
+3. O server.js e package.json podem permanecer iguais; os arquivos TXT incluídos
+   são cópias para manter o pacote completo.
+4. Ao salvar, use exatamente os nomes:
+   index.html
+   server.js
+   package.json
+
+TESTE
+1. Abra o painel e conecte à Deriv.
+2. Observe a linha de diagnóstico:
+   Ticks ao vivo / Velas M1 / Velas M5 / Candles 5s.
+3. Confirme que os números aumentam e que os indicadores deixam de mostrar '--'.
+4. Faça primeiro o teste em observação/demo. Não use dinheiro real para validar código.
+
+LIMITAÇÃO CONHECIDA
+Este pacote foi preparado e revisado localmente, mas não foi conectado a uma sessão
+ao vivo da Deriv nesta execução. A confirmação final depende do teste no navegador.
+Nenhuma alteração foi enviada ao GitHub ou publicada no Render.
