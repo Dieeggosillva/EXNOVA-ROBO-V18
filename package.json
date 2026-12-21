@@ -1,0 +1,9 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.5.3",
+  "private": true,
+  "description": "Central de sinais Deriv com leitura direta de candles M1 e M5; execução manual",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}
