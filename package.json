@@ -1,0 +1,13 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.5.4",
+  "private": true,
+  "description": "Central de sinais Deriv com parsing correto de epoch e botões liberados após histórico M1/M5",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
