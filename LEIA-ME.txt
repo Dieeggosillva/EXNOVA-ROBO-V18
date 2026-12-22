@@ -1,0 +1,16 @@
+EXNOVA ROBO V18 - CENTRAL DE SINAIS 18.5.5
+
+Esta versão acrescenta um placar acumulado de WIN e LOSS salvo no armazenamento local do navegador (localStorage).
+
+O placar:
+- soma 1 quando o usuário toca em REGISTRAR WIN;
+- soma 1 quando o usuário toca em REGISTRAR LOSS;
+- não é apagado ao trocar de ativo, desconectar/reconectar à Deriv ou recarregar/fechar a página;
+- mantém os contadores separados do histórico de sinais da sessão.
+
+Importante:
+- O placar fica salvo no navegador/dispositivo e domínio em que a página for aberta.
+- Limpar os dados do site/navegador, usar aba anônima ou outro navegador pode apagar ou não mostrar esses números.
+- A contagem é manual: só aumenta quando o usuário registra WIN ou LOSS.
+- Nenhuma compra automática, token ou Gale foi adicionado.
+- Não altere o projeto original do robô sem backup.

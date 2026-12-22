@@ -1,0 +1,13 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.5.5",
+  "private": true,
+  "description": "Central de sinais Deriv com placar acumulado WIN/LOSS persistente no navegador",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
