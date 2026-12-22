@@ -1,0 +1,13 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.5.6",
+  "private": true,
+  "description": "Central de sinais Deriv com troca automática de ativo e placar WIN/LOSS persistente",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

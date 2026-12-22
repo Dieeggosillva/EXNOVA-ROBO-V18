@@ -1,0 +1,13 @@
+EXNOVA ROBÔ V18 — CENTRAL DE SINAIS 18.5.6
+
+Alterações desta versão:
+- Ao trocar o ativo, fecha a conexão anterior e conecta automaticamente ao ativo selecionado.
+- Solicita novamente os históricos M1 (60s) e M5 (300s) e a assinatura de ticks do novo ativo.
+- Mantém a contagem WIN/LOSS separada dos dados do ativo.
+- Placar WIN/LOSS salvo no localStorage do navegador; não zera ao trocar ativo, reconectar ou reabrir o site no mesmo navegador.
+- Remove a lista detalhada de entradas/resultados da interface.
+- Execução continua manual: sem compra automática, sem Gale e sem token.
+
+Atenção:
+- O placar fica salvo no navegador/dispositivo. Limpar dados do site, usar outro navegador ou outro aparelho pode fazer o placar não aparecer.
+- Esta versão precisa ser publicada no serviço para ser testada com a Deriv ao vivo.
