@@ -1,0 +1,5 @@
+EXNOVA V18.5.8
+
+Esta versão permite escolher entre contas DEMO e REAL para entradas manuais CALL/PUT. A conta REAL utiliza dinheiro real e exige confirmação adicional no navegador.
+
+A versão precisa ser hospedada como serviço Node com server.js. Não publique nem use em conta real antes de validar todo o fluxo na conta DEMO.
