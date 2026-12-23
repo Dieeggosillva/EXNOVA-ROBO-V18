@@ -1,9 +1,0 @@
-{
-  "name": "exnova-v18-central-sinais",
-  "version": "18.5.7",
-  "private": true,
-  "description": "Central de sinais Deriv com execução manual CALL/PUT em contas DEMO e REAL com confirmação reforçada para REAL",
-  "main": "server.js",
-  "scripts": { "start": "node server.js" },
-  "engines": { "node": ">=18" }
-}
