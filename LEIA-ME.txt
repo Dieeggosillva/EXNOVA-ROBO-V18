@@ -1,0 +1,40 @@
+EXNOVA ROBÔ V18 — CENTRAL DE SINAIS 18.5.12
+
+OBJETIVO DESTA ATUALIZAÇÃO
+Corrigir a leitura dos nomes das variáveis OAuth já cadastradas no Render, sem exigir que o usuário altere as variáveis.
+Manter a interface no GitHub Pages e direcionar as chamadas da API de autorização e negociação ao serviço Node do Render. A interface visual e a lógica de análise/sinais foram preservadas.
+
+ENDEREÇOS
+Painel: https://dieeggosillva.github.io/EXNOVA-ROBO-V18/
+API: https://exnova-robo-v18.onrender.com
+
+CONFIGURAÇÃO DO SERVIÇO RENDER
+- Runtime: Node
+- Start Command: npm start
+- Node >=18
+- Dependência ws instalada pelo npm
+- FRONTEND_URL=https://dieeggosillva.github.io/EXNOVA-ROBO-V18/
+- O servidor reconhece os nomes já usados no Render: DERIV_OAUTH_CLIENT_ID e DERIV_OAUTH_REDIRECT_URI.
+- Também mantém compatibilidade com DERIV_CLIENT_ID e DERIV_REDIRECT_URI, caso existam.
+- DERIV_CLIENT_SECRET opcional conforme a aplicação Deriv
+
+IMPORTANTE: o mesmo DERIV_REDIRECT_URI precisa estar cadastrado nas configurações OAuth da aplicação Deriv. Não compartilhe CLIENT_SECRET.
+
+ALTERAÇÕES
+- Servidor lê DERIV_OAUTH_CLIENT_ID e DERIV_OAUTH_REDIRECT_URI (nomes existentes no Render) e aceita também os nomes antigos DERIV_CLIENT_ID e DERIV_REDIRECT_URI.
+- HTML chama /api/auth/start, /api/auth/status, /api/accounts e /api/trade/otp no domínio do Render.
+- WebSocket de negociação conecta ao domínio do Render.
+- Servidor permite CORS com credenciais apenas para o GitHub Pages do projeto e o próprio Render.
+- Cookie de sessão configurado SameSite=None; Secure para chamadas cross-site.
+- Callback OAuth retorna ao painel no GitHub Pages.
+- Endpoint GET /health identifica a versão 18.5.12.
+
+VALIDAÇÃO
+Depois de publicar, abrir https://exnova-robo-v18.onrender.com/health e confirmar version 18.5.12. Depois abrir o painel GitHub Pages e testar autorização/conexão DEMO. Navegadores que bloqueiam cookies de terceiros podem impedir a sessão cross-site; se ocorrer, a arquitetura precisará usar um handoff de sessão sem cookie ou servir o painel e API no mesmo domínio.
+Não realizar entradas REAL até validar o fluxo DEMO.
+
+
+PERMISSÕES DERIV
+- O fluxo OAuth usa Authorization Code + PKCE e solicita apenas o escopo trade, necessário para listar contas e autorizar operações de negociação descritas na API Options.
+- A URL de callback precisa corresponder exatamente à registrada na aplicação Deriv: https://exnova-robo-v18.onrender.com/oauth/callback
+- A Deriv não fornece refresh token neste fluxo; quando expirar, será necessário autorizar novamente.
