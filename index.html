@@ -172,7 +172,7 @@ function analyzeNow() {
     return;
   }
   $('score').textContent = result.score + '/100';
-  if (result.score < 95 || !result.dir) {
+  if (result.score < 85 || !result.dir) {
     $('signal').textContent = 'ANALISANDO — SEM SINAL';
     $('reason').textContent = `CALL ${result.call}/100 · PUT ${result.put}/100. Leitura atualizada com M1/M5 da Deriv.`;
     return;
