@@ -1,0 +1,24 @@
+EXNOVA ROBÔ V18.5.14 — CORREÇÃO DE RECONEXÃO DEMO/REAL
+
+ARQUIVOS PARA SUBSTITUIR NA RAIZ DO REPOSITÓRIO GITHUB:
+1. O arquivo HTML fornecido deve ser renomeado para index.html.
+2. O arquivo server.js fornecido deve ser renomeado para server.js.
+3. Substitua package.json pelo package.json fornecido.
+
+O QUE MUDA
+- O servidor envia ping periódico à conexão de negociação Deriv.
+- Se a Deriv encerrar o WebSocket, o painel tenta reconectar automaticamente com espera progressiva (até 8 tentativas).
+- As tentativas usam a conta DEMO/REAL atualmente selecionada.
+- Se a sessão OAuth tiver expirado, será necessário autorizar novamente na Deriv.
+- Se a reconexão falhar repetidamente, o painel informa e mantém o botão manual disponível.
+- A reconexão da mesma conta preserva o ID do contrato ativo no servidor e tenta retomar seu acompanhamento.
+
+PUBLICAÇÃO
+- Faça commit dos três arquivos na raiz do repositório main.
+- Aguarde o auto-deploy do Render.
+- Confirme https://exnova-robo-v18.onrender.com/health e verifique version 18.5.14.
+- Abra o GitHub Pages, conecte primeiro uma conta DEMO e observe por alguns minutos.
+- Não teste com dinheiro REAL até a reconexão e o acompanhamento de contratos serem validados na DEMO.
+
+OBSERVAÇÃO
+A reconexão automática não garante disponibilidade contínua: queda de internet, expiração OAuth, encerramento da sessão pelo provedor ou indisponibilidade da Deriv podem exigir nova autorização manual. Nenhuma ordem é reenviada automaticamente durante a reconexão.
