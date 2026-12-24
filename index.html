@@ -12,7 +12,7 @@
 <label for="asset">Ativo (um por vez)</label><select id="asset">
 <option value="1HZ100V">Volatility 100 (1s)</option><option value="1HZ75V">Volatility 75 (1s)</option><option value="1HZ50V">Volatility 50 (1s)</option><option value="1HZ25V">Volatility 25 (1s)</option><option value="1HZ10V">Volatility 10 (1s)</option><option value="1HZ15V">Volatility 15 (1s)</option><option value="1HZ30V">Volatility 30 (1s)</option><option value="1HZ90V">Volatility 90 (1s)</option><option value="stpRNG">Step Index 100</option><option value="stpRNG2">Step Index 200</option><option value="stpRNG3">Step Index 300</option><option value="stpRNG4">Step Index 400</option><option value="stpRNG5">Step Index 500</option><option value="JD10">Jump 10</option><option value="JD25">Jump 25</option><option value="JD50">Jump 50</option><option value="JD75">Jump 75</option><option value="JD100">Jump 100</option><option value="R_10">Volatility 10</option><option value="R_25">Volatility 25</option><option value="R_50">Volatility 50</option><option value="R_75">Volatility 75</option><option value="R_100">Volatility 100</option></select>
 <label for="duration">Duração desejada do sinal</label><select id="duration"><option>5</option><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option></select>
-<div class="grid"><div class="metric"><b>PONTUAÇÃO MÍNIMA</b><span>90/100</span></div><div class="metric"><b>ESTRATÉGIA BASE</b><span>EMA · RSI · MACD · M1/M5</span></div></div>
+<div class="grid"><div class="metric"><b>PONTUAÇÃO MÍNIMA</b><span>30/100</span></div><div class="metric"><b>ESTRATÉGIA BASE</b><span>EMA · RSI · MACD · M1/M5</span></div></div>
 <button id="connect">CONECTAR À DERIV</button><button id="scan" disabled>INICIAR BUSCA DE SINAL</button><button id="stop" class="danger" disabled>PARAR BUSCA</button>
 <p id="connection" class="warn">Desconectado</p><p id="state" class="muted">Conecte a Deriv para carregar o histórico e iniciar.</p><p id="feedInfo" class="muted">Ticks ao vivo: 0 · Velas M1: 0 · Velas M5: 0</p>
 </section>
@@ -213,7 +213,7 @@ function scoreSignal() {
   const call = Math.min(100, callParts.reduce((a, b) => a + b, 0));
   const put = Math.min(100, putParts.reduce((a, b) => a + b, 0));
   const callOK = callGates.every(Boolean), putOK = putGates.every(Boolean);
-  const candidate = call >= 90 && call > put ? 'CALL' : put >= 90 && put > call ? 'PUT' : null;
+  const candidate = call >= 30 && call > put ? 'CALL' : put >= 30 && put > call ? 'PUT' : null;
   const dir = callOK && candidate === 'CALL' ? 'CALL' : putOK && candidate === 'PUT' ? 'PUT' : null;
   const blockers = [];
   if (!m1Up && !m1Down || !m5Up && !m5Down || (m1Up && !m5Up) || (m1Down && !m5Down)) blockers.push('tendência M1/M5 desalinhada');
