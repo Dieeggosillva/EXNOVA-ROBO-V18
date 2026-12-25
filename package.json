@@ -1,0 +1,16 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.5.16",
+  "private": true,
+  "description": "Central de sinais Deriv com gatilhos RSI 14 extremos, reconexão persistente e propostas antecipadas para execução manual",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
