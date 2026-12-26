@@ -1,0 +1,33 @@
+EXNOVA ROBÔ V18.5.19 — RETRAÇÃO E RETOMADA (5 SEGUNDOS)
+
+ARQUIVOS
+- index.html: painel e estratégia de sinais.
+- server.js: backend e execução manual.
+- package.json: versão 18.5.19; dependências mantidas.
+
+ESTRATÉGIA NOVA
+- Os gatilhos RSI extremos 91,1/10,0 foram removidos como disparadores.
+- O robô constrói candles de 5 segundos diretamente dos ticks ao vivo.
+- Contexto direcional: EMA 9/21 M1.
+- Confirmação de curto prazo: EMA 9/21 em candles de 5s, retração até a região das médias, candle de rejeição que retoma a direção e RSI 14 em zona de momentum compatível.
+- CALL: tendência de alta + retração + rejeição compradora + rompimento da máxima anterior.
+- PUT: tendência de baixa + retração + rejeição vendedora + rompimento da mínima anterior.
+- O sinal é emitido após o fechamento do candle de 5s que confirma a retomada; isso evita usar uma vela ainda incompleta, mas acrescenta até 5 segundos de confirmação.
+- A busca continua manual; nenhum sinal dispara compra automática. Sem Gale.
+
+DURAÇÃO DE ENTRADA
+- O seletor manual agora oferece 5 a 60 segundos, além de 1 a 10 ticks.
+- O servidor aceita 5 a 60 segundos. A Deriv ainda precisa oferecer a duração escolhida para o ativo e contrato selecionados; caso contrário, a proposta será recusada.
+
+OBSERVAÇÕES IMPORTANTES
+- Esta estratégia tenta identificar continuação após retração; não garante o melhor preço, lucro ou taxa de acerto.
+- Em períodos de 5 segundos há muito ruído e o sinal confirmado pode chegar depois de parte do movimento.
+- Testar somente em DEMO, coletar uma amostra de operações e conferir o histórico da Deriv antes de considerar REAL.
+- Não houve teste integrado com a Deriv nem deploy.
+
+INSTALAÇÃO
+1. Faça backup dos arquivos atuais.
+2. Extraia o ZIP e substitua index.html, server.js e package.json na raiz do repositório GitHub.
+3. Faça commit na branch main e aguarde o deploy do Render.
+4. Confira /health: versão esperada 18.5.19.
+5. Atualize o painel e teste primeiro em DEMO.
