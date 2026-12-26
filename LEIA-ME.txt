@@ -1,0 +1,25 @@
+EXNOVA ROBÔ V18.5.21 — MAIS OPORTUNIDADES + CONEXÃO REFORÇADA
+
+ALTERAÇÕES
+- Estratégia de retração mais flexível: janela maior para localizar o recuo, zona EMA mais tolerante, confirmação intrabar menos restritiva e faixa de RSI ampliada.
+- Mantém tendência M1, EMA 9/21 e RSI 14 como filtros de contexto.
+- A leitura continua baseada em candles de 5 segundos e ticks ao vivo. Sinais intrabar podem aparecer mais cedo, mas também podem ser invalidados por movimentos seguintes.
+- Canal manual DEMO/REAL ganhou watchdog no painel: se ficar sem resposta por 45 segundos, fecha o socket travado para acionar o ciclo de reconexão já existente.
+- Mantém compra manual, sem compra automática de sinais e sem Gale.
+- Não altera a duração selecionada pelo usuário. A Deriv ainda pode recusar uma duração que não ofereça para o ativo/contrato.
+
+CONEXÃO E LIMITES
+- Reconexão automática funciona enquanto a sessão OAuth do usuário continuar válida e o processo do Render mantiver a sessão em memória.
+- Se a sessão expirar ou o Render reiniciar, será necessário fazer OAuth novamente; esta versão não inventa nem armazena token permanente.
+- Mudanças de rede, latência do celular, Render e Deriv ainda podem causar atrasos.
+
+VALIDAÇÃO
+- Verificar sintaxe JavaScript e integridade ZIP.
+- Não houve teste integrado com conta Deriv nem deploy. Testar primeiro na DEMO; não usar REAL até observar estabilidade e conferir resultados.
+
+INSTALAÇÃO
+1. Faça backup dos arquivos atuais.
+2. Extraia o ZIP e copie index.html, server.js e package.json diretamente para a raiz do repositório GitHub.
+3. Faça commit na branch main e aguarde o Render publicar.
+4. Confira /health: versão esperada 18.5.21.
+5. Atualize o painel e teste primeiro na DEMO.
