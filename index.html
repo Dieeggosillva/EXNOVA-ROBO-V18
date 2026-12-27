@@ -206,7 +206,7 @@ function scoreSignal() {
   if (fastEma < slow.at(-1)) putScore += 15;
 
   const difference = Math.abs(callScore-putScore);
-  const dir = Math.max(callScore,putScore) >= 65 && difference >= 15
+  const dir = Math.max(callScore,putScore) >= 55 && difference >= 22
     ? (callScore > putScore ? 'CALL' : 'PUT') : null;
   const pattern = pullbackUp ? 'Retomada após retração (CALL)' :
     pullbackDown ? 'Retomada após retração (PUT)' :
