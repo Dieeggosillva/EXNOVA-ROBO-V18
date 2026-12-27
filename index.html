@@ -200,10 +200,10 @@ function scoreSignal() {
   if (bearishReject || continuationDown || pullbackDown) putScore += 20;
   // Suporte/resistência só confirmam quando o preço ainda está do lado correto
   // do nível; rompimentos não são confundidos com retração nesse nível.
-  if (nearSupport && last.close >= support) callScore += 16;
-  if (nearResistance && last.close <= resistance) putScore += 16;
-  if (fastEma > slow.at(-1)) callScore += 16;
-  if (fastEma < slow.at(-1)) putScore += 16;
+  if (nearSupport && last.close >= support) callScore += 17;
+  if (nearResistance && last.close <= resistance) putScore += 17;
+  if (fastEma > slow.at(-1)) callScore += 17;
+  if (fastEma < slow.at(-1)) putScore += 17;
 
   const difference = Math.abs(callScore-putScore);
   const dir = Math.max(callScore,putScore) >= 75 && difference >= 20
