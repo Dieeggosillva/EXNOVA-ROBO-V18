@@ -192,12 +192,12 @@ function scoreSignal() {
   const pullbackDown = trendDown && last.high >= fastEma - avgRange * 0.35 && last.close <= fastEma && bearishCandle;
 
   let callScore = 0, putScore = 0;
-  if (trendUp) callScore += 26;
-  if (trendDown) putScore += 24;
-  if (momentumUp) callScore += 26;
-  if (momentumDown) putScore += 24;
-  if (bullishReject || continuationUp || pullbackUp) callScore += 21;
-  if (bearishReject || continuationDown || pullbackDown) putScore += 19;
+  if (trendUp) callScore += 22;
+  if (trendDown) putScore += 21;
+  if (momentumUp) callScore += 22;
+  if (momentumDown) putScore += 21;
+  if (bullishReject || continuationUp || pullbackUp) callScore += 17;
+  if (bearishReject || continuationDown || pullbackDown) putScore += 16;
   // Suporte/resistência só confirmam quando o preço ainda está do lado correto
   // do nível; rompimentos não são confundidos com retração nesse nível.
   if (nearSupport && last.close >= support) callScore += 16;
