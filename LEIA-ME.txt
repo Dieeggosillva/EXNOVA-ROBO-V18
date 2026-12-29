@@ -1,0 +1,30 @@
+EXNOVA ROBÔ V18.6.2 — CENTRAL DE SINAIS
+
+ALTERAÇÃO DESTA VERSÃO
+- O painel continua avaliando os ticks em tempo real.
+- Quando os critérios técnicos formam CALL ou PUT, o sinal aguarda a janela do segundo 4 do candle sintético de 5 segundos para ser exibido (aproximadamente 1 segundo antes do fechamento).
+- No segundo 4, a direção só é liberada se os critérios ainda estiverem atendidos.
+- O objetivo é antecipar a exibição em relação ao fechamento do candle, sem mudar a pontuação mínima de 65/100 nem a diferença mínima de 15 pontos.
+- Interface, estratégia-base, conexão, OAuth, execução manual, DEMO/REAL, duração escolhida, placar e backend foram preservados; no backend, somente a versão do endpoint /health foi atualizada.
+
+IMPORTANTE
+- O segundo 4 é calculado a partir do timestamp dos ticks da Deriv e pode variar conforme a chegada dos ticks e a latência da conexão. Não é possível garantir que todo sinal apareça exatamente nesse instante.
+- Antecipar o sinal não garante acerto e pode aumentar sinais que mudam antes do fechamento. Teste primeiro na DEMO e compare WIN/LOSS antes de considerar REAL.
+- O sinal continua sendo manual: nenhuma ordem é enviada automaticamente. Sem Gale.
+- A duração da compra manual não foi alterada; a janela de 4s é apenas o momento de avaliação/exibição do sinal.
+
+ARQUIVOS
+- index.html: painel e janela de liberação do sinal.
+- server.js: backend OAuth e negociação manual; lógica operacional preservada.
+- package.json: versão 18.6.2.
+
+INSTALAÇÃO
+1. Faça backup dos arquivos atualmente publicados.
+2. Envie index.html, server.js e package.json para a raiz do repositório GitHub, substituindo os arquivos correspondentes.
+3. Faça commit na branch main somente quando decidir publicar.
+4. Aguarde o Render concluir o deploy e confira /health (versão 18.6.2).
+5. Atualize o GitHub Pages e valide primeiro com a conta DEMO.
+
+VALIDAÇÃO
+- A sintaxe do JavaScript embutido no HTML e do server.js foi verificada localmente.
+- Não foi feito deploy nem teste integrado com uma conta Deriv.
