@@ -201,7 +201,7 @@ function scoreSignal() {
   // Suporte/resistência só confirmam quando o preço ainda está do lado correto
   // do nível; rompimentos não são confundidos com retração nesse nível.
   if (nearSupport && last.close >= support) callScore += 15;
-  if (nearResistance && last.close <= resistance) putScore += 15;
+  if (nearResistance && last.close <= resistance) putScore += 14;
   if (fastEma > slow.at(-1)) callScore += 15;
   if (fastEma < slow.at(-1)) putScore += 15;
 
