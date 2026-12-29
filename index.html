@@ -176,8 +176,8 @@ function scoreSignal() {
   const bearishCandle = last.close < last.open;
   const bullishReject = lowerWick > body*0.65 && last.close >= last.low+candleRange*0.55;
   const bearishReject = upperWick > body*0.65 && last.close <= last.high-candleRange*0.55;
-  const trendUp = fast.at(-1) > slow.at(-1) && closes.at(-1) >= closes.at(-4);
-  const trendDown = fast.at(-1) < slow.at(-1) && closes.at(-1) <= closes.at(-4);
+  const trendUp = fast.at(-1) > slow.at(-1) && closes.at(-1) >= closes.at(-3);
+  const trendDown = fast.at(-1) < slow.at(-1) && closes.at(-1) <= closes.at(-3);
   const momentumUp = move > avgRange*0.18;
   const momentumDown = move < -avgRange*0.18;
   const nearSupport = last.close-support <= avgRange*1.25;
