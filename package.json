@@ -1,0 +1,16 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.6.2",
+  "private": true,
+  "description": "Central de sinais Deriv com leitura contínua por ticks, gatilho de retração e execução manual",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
