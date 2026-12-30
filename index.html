@@ -192,12 +192,12 @@ function scoreSignal() {
   const pullbackDown = trendDown && last.high >= fastEma - avgRange * 0.35 && last.close <= fastEma && bearishCandle;
 
   let callScore = 0, putScore = 0;
-  if (trendUp) callScore += 15;
-  if (trendDown) putScore += 15;
-  if (momentumUp) callScore += 15;
-  if (momentumDown) putScore += 15;
-  if (bullishReject || continuationUp || pullbackUp) callScore += 10;
-  if (bearishReject || continuationDown || pullbackDown) putScore += 10;
+  if (trendUp) callScore += 16;
+  if (trendDown) putScore += 16;
+  if (momentumUp) callScore += 16;
+  if (momentumDown) putScore += 16;
+  if (bullishReject || continuationUp || pullbackUp) callScore += 15;
+  if (bearishReject || continuationDown || pullbackDown) putScore += 15;
   // Suporte/resistência só confirmam quando o preço ainda está do lado correto
   // do nível; rompimentos não são confundidos com retração nesse nível.
   if (nearSupport && last.close >= support) callScore += 15;
@@ -206,7 +206,7 @@ function scoreSignal() {
   if (fastEma < slow.at(-1)) putScore += 15;
 
   const difference = Math.abs(callScore-putScore);
-  const dir = Math.max(callScore,putScore) >= 72 && difference >= 20
+  const dir = Math.max(callScore,putScore) >= 65 && difference >= 20
     ? (callScore > putScore ? 'CALL' : 'PUT') : null;
   const pattern = pullbackUp ? 'Retomada após retração (CALL)' :
     pullbackDown ? 'Retomada após retração (PUT)' :
