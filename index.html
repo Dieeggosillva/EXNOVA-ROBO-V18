@@ -196,8 +196,8 @@ function scoreSignal() {
   if (trendDown) putScore += 25;
   if (momentumUp) callScore += 25;
   if (momentumDown) putScore += 25;
-  if (bullishReject || continuationUp || pullbackUp) callScore += 19;
-  if (bearishReject || continuationDown || pullbackDown) putScore += 19;
+  if (bullishReject || continuationUp || pullbackUp) callScore += 20;
+  if (bearishReject || continuationDown || pullbackDown) putScore += 20;
   // Suporte/resistência só confirmam quando o preço ainda está do lado correto
   // do nível; rompimentos não são confundidos com retração nesse nível.
   if (nearSupport && last.close >= support) callScore += 15;
