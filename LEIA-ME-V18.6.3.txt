@@ -1,0 +1,34 @@
+EXNOVA ROBÔ V18.6.3 — CORREÇÃO DE COMUNICAÇÃO JSON
+
+OBJETIVO
+- Corrigir o tratamento de respostas JSON no painel e no servidor.
+- Identificar respostas HTML/JSON inválido sem esconder o HTTP, o Content-Type e a rota que falhou.
+- Fazer as rotas /api/ desconhecidas responderem JSON 404, em vez de texto HTML/texto simples.
+- Tratar respostas não JSON da API da Deriv durante a listagem de contas e a troca OAuth.
+- Adicionar GET /api/diagnostics para confirmar a versão ativa e se as variáveis OAuth estão configuradas (sem revelar valores secretos).
+
+PRESERVAÇÃO
+- A interface e a estratégia de sinais foram mantidas a partir dos arquivos V18.6.2 enviados.
+- Indicadores, gatilho de exibição, pontuação, ativos, duração, placar e lógica de operação manual não foram intencionalmente alterados.
+- Nenhuma compra automática foi adicionada. Não foi alterado para Gale.
+
+ARQUIVOS
+- index.html — painel com leitura JSON centralizada e mensagens de diagnóstico.
+- server.js — API com respostas JSON consistentes e diagnóstico.
+- package.json — versão 18.6.3; dependência ws preservada.
+
+INSTALAÇÃO
+1. Faça backup dos arquivos atuais.
+2. No repositório do GitHub Pages, substitua somente index.html.
+3. No repositório conectado ao Render, substitua server.js e package.json na raiz.
+4. Não coloque tokens, client secrets, cookies ou chaves em arquivos públicos ou no chat.
+5. Confira no Render as variáveis DERIV_OAUTH_CLIENT_ID e DERIV_OAUTH_REDIRECT_URI. O REDIRECT_URI deve ser exatamente o callback cadastrado na aplicação OAuth da Deriv.
+6. Depois de publicar, abra https://exnova-robo-v18.onrender.com/health e confirme version 18.6.3.
+7. Abra https://exnova-robo-v18.onrender.com/api/diagnostics e confirme oauthConfigured: true.
+8. Teste a conexão primeiro em DEMO.
+
+LIMITES IMPORTANTES
+- Os testes locais de sintaxe não comprovam que a Deriv aceitará a aplicação OAuth, o callback, o escopo trade ou a troca do código por token.
+- O navegador pode restringir cookies de terceiros entre GitHub Pages e Render. Se /api/auth/status indicar connected:false após a autorização, será necessário verificar a persistência da sessão/cookie e a política do navegador.
+- Esta preparação não foi publicada no GitHub nem implantada no Render. A operação só deve ser considerada recuperada depois de confirmar OAuth, carregamento das contas DEMO e conexão manual em DEMO.
+- Não use conta REAL para validar esta correção.
