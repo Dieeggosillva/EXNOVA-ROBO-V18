@@ -1,0 +1,38 @@
+EXNOVA ROBÔ V18.6.4 — MICROVELAS DE 5 TICKS
+
+O QUE MUDOU
+- Mantém a interface Central de Sinais e a lista de ativos selecionáveis do V18.6.2.
+- A leitura principal deixou de agrupar ticks por intervalos de 5 segundos.
+- Agora cada microvela é formada por exatamente 5 ticks recebidos, agrupados em sequência.
+- A estratégia usa EMA 3/8, RSI 5, momentum de três microvelas, corpo/pavios, sequência e rompimento curto.
+- Quando uma microvela completa fecha, o painel escolhe obrigatoriamente CALL ou PUT para a microvela seguinte.
+- O sinal vale somente para os próximos 5 ticks. Depois do quinto tick, se a leitura não for reiniciada, o sinal expira.
+- O botão REINICIAR LEITURA descarta o sinal anterior e qualquer microvela parcial; a nova leitura começa com os próximos ticks.
+- Se os critérios ficarem divididos, o robô ainda escolhe CALL ou PUT por desempate da estrutura mais recente. A pontuação mostra a força técnica, não uma probabilidade de lucro.
+- Mantém execução manual, DEMO/REAL, valores, durações de contrato, placar WIN/LOSS e funcionamento sem Gale.
+- Backend OAuth/negociação mantido; versão /health atualizada para 18.6.4.
+
+COMO FUNCIONA A JANELA
+1. Inicie a busca.
+2. O robô espera fechar uma microvela com 5 ticks completos.
+3. Mostra CALL ou PUT para os 5 ticks imediatamente seguintes.
+4. Se perder os 5 ticks de entrada, o sinal aparece como EXPIRADO.
+5. Toque em REINICIAR LEITURA para descartar a leitura antiga e começar outra.
+
+ARQUIVOS
+- index.html: painel e estratégia de microvelas de 5 ticks.
+- server.js: backend OAuth e negociação manual (sem alteração funcional de negociação).
+- package.json: versão 18.6.4.
+
+INSTALAÇÃO
+1. Faça backup dos arquivos atualmente publicados.
+2. Substitua index.html, server.js e package.json na raiz do repositório GitHub.
+3. Faça commit na branch main somente quando decidir publicar.
+4. Aguarde o Render concluir o deploy e confira https://exnova-robo-v18.onrender.com/health (versão 18.6.4).
+5. Atualize/aguarde o GitHub Pages e teste primeiro com a conta DEMO.
+
+VALIDAÇÃO E LIMITAÇÕES
+- Sintaxe do JavaScript embutido no HTML e do server.js verificada localmente.
+- A agregação foi alterada para grupos sequenciais de 5 ticks, não 5 segundos.
+- Não foi feito deploy nem teste integrado ao feed ao vivo ou a uma conta Deriv.
+- A estratégia de 5 ticks é experimental e muito sensível a ruído/latência. CALL/PUT obrigatório não significa que sempre exista uma vantagem estatística. Compare resultados DEMO antes de considerar REAL.

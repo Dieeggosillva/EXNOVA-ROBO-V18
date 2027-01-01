@@ -1,0 +1,16 @@
+{
+  "name": "exnova-v18-central-sinais",
+  "version": "18.6.4",
+  "private": true,
+  "description": "Central de sinais Deriv com microvelas de 5 ticks e execução manual",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  }
+}
